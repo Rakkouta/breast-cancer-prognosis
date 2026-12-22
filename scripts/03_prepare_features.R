@@ -1,0 +1,26 @@
+source("config/project.R")
+source("R/load_data.R")
+source("R/audit_data.R")
+source("R/clean_data.R")
+source("R/features.R")
+cohort <- read_cohort(project_config$data_dir,read_schema())
+audit <- audit_cohort(cohort,project_config$landmark_day)
+if(any(audit$checks$severity=="error" & audit$checks$flagged>0)) stop("Resolve blocking audit findings first")
+cleaned <- clean_cohort(cohort,project_config$landmark_day)
+features <- make_features(cleaned$data,project_config$landmark_day)
+out <- file.path(project_config$result_dir,"preparation")
+dir.create(out,recursive=TRUE,showWarnings=FALSE)
+# Do not silently replace an existing holdout split.
+split_file <- file.path(out,"split.csv")
+if(file.exists(split_file)) {
+  split <- read.csv(split_file,colClasses="character")
+  stopifnot(!anyDuplicated(split$patient_id),setequal(split$patient_id,features$patient_id),all(split$partition %in% c("development","holdout")))
+} else {
+  split <- make_split(features)
+  write.csv(split,split_file,row.names=FALSE)
+}
+saveRDS(features,file.path(out,"features.rds"))
+write.csv(cleaned$log,file.path(out,"cleaning_log.csv"),row.names=FALSE)
+cat("Patients:",nrow(features)," | Columns:",ncol(features),"\n")
+print(table(split$partition))
+print(cleaned$log,row.names=FALSE)

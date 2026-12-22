@@ -1,0 +1,7 @@
+body {background:#f4f7fa;color:#233746;font-family:system-ui,sans-serif;}
+.navbar-default {background:white;border-bottom:1px solid #dce5eb;}
+.demo-banner {padding:14px 20px;background:#e8eef3;margin-bottom:20px;font-weight:600;}
+.panel-box {background:white;border:1px solid #dce5eb;border-radius:10px;padding:24px;margin:0 0 20px;}
+.risk-tile {background:#eef5f8;border-radius:8px;padding:12px;text-align:center;margin:10px 0;}
+.risk-tile h2 {color:#23678a;font-size:26px;margin:8px 0;}
+.btn-primary {background:#23678a;border-color:#23678a;}
