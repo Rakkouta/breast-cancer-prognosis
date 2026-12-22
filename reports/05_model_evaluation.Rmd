@@ -1,0 +1,83 @@
+---
+title: "Model comparison on the held-out split"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+All models are locked before evaluating the same holdout patients. This is internal validation, not external or clinical-trial validation. The endpoint is documented progression after the day-99 landmark.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.5)
+out <- file.path(project_config$result_dir,"evaluation")
+rd <- function(n) read.csv(file.path(out,paste0(n,".csv")),stringsAsFactors=FALSE)
+metrics <- rd("metrics"); roc <- rd("roc"); cal <- rd("calibration"); dca <- rd("dca"); brier <- rd("brier")
+```
+
+## Fitting notes and overall performance
+
+```{r}
+knitr::kable(rd("fit_warnings"))
+knitr::kable(metrics,digits=4)
+if(file.exists(file.path(out,"intervals.csv"))) knitr::kable(rd("intervals"),digits=4)
+```
+
+Higher C-index and AUC are better; lower Brier scores are better. Calibration intercept and slope targets are 0 and 1, respectively. All intervals are percentile intervals from paired resampling of holdout patients, conditional on the fitted models and development censoring distribution. They do not include development uncertainty. Unsupported estimates remain missing; see valid replicate counts.
+
+## Time-dependent ROC and AUC
+
+```{r}
+if(nrow(roc)) ggplot(roc,aes(fpr,tpr,colour=model))+geom_abline(linetype=2)+geom_path()+facet_wrap(~horizon)+coord_equal()+theme_minimal()+labs(x="False positive rate",y="True positive rate")
+```
+
+Cumulative cases have an observed event by the horizon; dynamic controls remain event-free beyond it. IPCW adjusts for right censoring using the development marginal Kaplan–Meier censoring curve. Panels are days since landmark.
+
+```{r}
+ggplot(subset(metrics,metric=="Time-dependent AUC"),aes(horizon,value,colour=model))+geom_line(na.rm=TRUE)+geom_point(na.rm=TRUE)+geom_hline(yintercept=.5,linetype=2)+coord_cartesian(ylim=c(0,1))+theme_minimal()+labs(x="Days after landmark",y="AUC(t)")
+```
+
+The lines connect prespecified horizons; intermediate values are not estimated here.
+
+## Calibration
+
+```{r}
+ggplot(cal,aes(predicted,observed,colour=model))+geom_abline(linetype=2)+geom_errorbar(aes(ymin=lower,ymax=upper),width=.015,na.rm=TRUE)+geom_point(aes(size=n),na.rm=TRUE)+facet_wrap(~horizon)+coord_equal(xlim=c(0,1),ylim=c(0,1))+theme_minimal()+labs(x="Mean predicted event risk",y="KM observed event risk")
+knitr::kable(subset(metrics,grepl("Calibration",metric)),digits=4)
+```
+
+Grouped calibration uses up to five risk-quantile groups (ties remain together), with Kaplan–Meier observed risks and pointwise intervals. The regression intercept is calibration-in-the-large on the logit scale with slope fixed at one. The slope is estimated separately by weighted logistic regression with a free intercept. These are horizon-specific IPCW estimates under marginal independent censoring. Predictions of zero or one are clipped for the logit only. Sparse or separated fits may be unavailable.
+
+## Prediction error
+
+```{r}
+ggplot(brier,aes(horizon,value,colour=model))+geom_line(na.rm=TRUE)+theme_minimal()+labs(x="Days after landmark",y="IPCW Brier score")
+knitr::kable(subset(metrics,metric=="Integrated Brier"),digits=4)
+```
+
+The integrated Brier score is the trapezoidal approximation over 0–730 days on the common time grid. A censoring survival below 0.05 or insufficient follow-up makes the affected metric unavailable; the IBS is not reported over a shortened interval.
+
+## Decision curves
+
+```{r}
+ref <- subset(dca,model=="cox")
+refs <- rbind(data.frame(horizon=ref$horizon,threshold=ref$threshold,strategy="Treat all",nb=ref$all),data.frame(horizon=ref$horizon,threshold=ref$threshold,strategy="Treat none",nb=ref$none))
+plot_dca <- rbind(data.frame(horizon=dca$horizon,threshold=dca$threshold,strategy=dca$model,nb=dca$model_nb),refs)
+ggplot(plot_dca,aes(threshold,nb,colour=strategy))+geom_line(na.rm=TRUE)+facet_wrap(~horizon,scales="free_y")+theme_minimal()+labs(x="Risk threshold",y="Net benefit")
+```
+
+Net benefit is the IPCW mean of true-positive decisions minus threshold-weighted false-positive decisions. The threshold range 0.05–0.60 is illustrative; no clinical intervention or decision threshold has been established. This is an evaluation of possible threshold-based decisions, not evidence that treatment based on these predictions improves outcomes.
+
+## Paired differences
+
+```{r}
+if(file.exists(file.path(out,"differences.csv"))) knitr::kable(rd("differences"),digits=4) else cat("Bootstrap disabled for this run.\n")
+```
+
+Differences are alternative model minus Cox. Positive values favour alternatives for discrimination, while negative values favour alternatives for Brier scores. Calibration differences do not have a universal beneficial sign. These estimates are exploratory. Do not tune against this holdout.
+
+```{r}
+sessionInfo()
+```

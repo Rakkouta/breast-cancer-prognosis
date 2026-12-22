@@ -1,0 +1,10 @@
+"file","original_md5","regenerated_md5","pass"
+"train.csv","a3a9ffda69fe1ee66af81e339ceba20c","a3a9ffda69fe1ee66af81e339ceba20c",TRUE
+"train/ECG.csv","67f29dfbd629c04191bb2f19f64f5cd4","67f29dfbd629c04191bb2f19f64f5cd4",TRUE
+"train/ECOG.csv","517c2c9aa90d0370c3a6f9e25ffddb36","517c2c9aa90d0370c3a6f9e25ffddb36",TRUE
+"train/PriorMED.csv","fbad8b2fd1756a4158fab968875d0e9e","fbad8b2fd1756a4158fab968875d0e9e",TRUE
+"train/PriorRAD.csv","d2927906806a2109b0a64e9fb011df62","d2927906806a2109b0a64e9fb011df62",TRUE
+"train/PriorSUR.csv","c93e38355af0b6333a6df58062871f47","c93e38355af0b6333a6df58062871f47",TRUE
+"train/QS1.csv","79497c22b6cab1cffffbf2fff0bf9a97","79497c22b6cab1cffffbf2fff0bf9a97",TRUE
+"train/QS2.csv","9d2440ee2af328684d1a6826f8c1a065","9d2440ee2af328684d1a6826f8c1a065",TRUE
+"train/VS.csv","e902cb697dde94a5af3f628c9d564704","e902cb697dde94a5af3f628c9d564704",TRUE

@@ -1,0 +1,86 @@
+---
+title: "Survival forest and neural Cox model"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+Two additional models are fitted using the saved development folds and the same candidate variables as the Cox model. The neural network specification is revised if development fits do not converge; no holdout results are used for that decision.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+source("R/model_registry.R")
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.5)
+dev <- read_development(file.path(project_config$result_dir,"preparation"))
+m <- load_locked_models(dev); out <- file.path(project_config$result_dir,"modelling")
+read_combined <- function(suffix) do.call(rbind,lapply(names(m),function(k) {
+  d <- read.csv(file.path(out,paste0(k,suffix)),stringsAsFactors=FALSE); cbind(key=rep(k,nrow(d)),d)
+}))
+metrics <- read_combined("_cv_metrics.csv")
+roc <- read_combined("_cv_roc.csv")
+```
+
+## Model settings
+
+The forest uses 500 trees, log-rank splitting, a minimum terminal node size of 15, and the square root of the encoded predictor count as mtry. Its scalar score is ensemble mortality; absolute risks are derived from the forest survival function.
+
+The neural Cox model has two tanh hidden layers and a scalar log-relative hazard output. It minimizes the full-batch Breslow negative partial log-likelihood per event plus an L2 weight penalty using L-BFGS-B. A Breslow baseline hazard is estimated after fitting on the analysis sample. The output bias is fixed at zero. This model is implemented entirely in R, not through a Python backend. Both neural Cox and standard Cox retain the proportional hazards structure.
+
+```{r}
+knitr::kable(data.frame(model=names(m),encoded_predictors=vapply(m,function(x) length(x$prep$columns),integer(1)),
+  warnings=vapply(m,function(x) paste(x$warnings,collapse=" | "),character(1))))
+print(m$deepsurv$optimization)
+print(m$deepsurv$hidden)
+print(m$deepsurv$lambda)
+diag_path <- file.path(out,"deepsurv_optimization.csv")
+if(file.exists(diag_path)) knitr::kable(read.csv(diag_path),digits=5,row.names=FALSE)
+knitr::kable(read_combined("_cv_warnings.csv"))
+```
+
+Check optimization status and all fold warnings before locking the models. The loss is penalized training loss, not an estimate of out-of-sample performance.
+
+## Cross-validation
+
+```{r}
+summary_metrics <- do.call(rbind,lapply(split(metrics,interaction(metrics$model,metrics$metric,ifelse(is.na(metrics$horizon),"overall",metrics$horizon),drop=TRUE)),function(d) data.frame(model=d$model[1],metric=d$metric[1],horizon=d$horizon[1],
+  mean=if(any(is.finite(d$value))) mean(d$value,na.rm=TRUE) else NA_real_,sd=sd(d$value,na.rm=TRUE),valid_folds=sum(is.finite(d$value)))))
+knitr::kable(summary_metrics,digits=4,row.names=FALSE)
+ggplot(subset(metrics,metric=="Harrell C"),aes(model,value,colour=model))+geom_point(position=position_jitter(width=.08,height=0,seed=1))+theme_minimal()+labs(x=NULL,y="Harrell C")+theme(legend.position="none")
+```
+
+Fold metrics are descriptive and not independent estimates for significance testing. Review dispersion across the saved assessment folds.
+
+```{r}
+ggplot(subset(metrics,metric!="Harrell C"),aes(horizon,value,colour=model,group=interaction(model,fold)))+geom_line(alpha=.4,na.rm=TRUE)+geom_point(na.rm=TRUE)+facet_wrap(~metric,scales="free_y")+theme_minimal()+labs(x="Days after landmark",y=NULL)
+```
+
+Brier scores and time-dependent AUC use marginal censoring weights estimated separately in each analysis fold.
+
+```{r}
+if(nrow(roc)) ggplot(roc,aes(fpr,tpr,colour=model,group=interaction(model,fold)))+geom_abline(linetype=2)+geom_path(alpha=.5)+facet_wrap(~horizon)+coord_equal()+theme_minimal()+labs(x="False positive rate",y="True positive rate")
+```
+
+Each panel is a horizon in days; each curve comes from one assessment fold. Do not pool relative scores across fits.
+
+## Individual predictions
+
+```{r}
+spec <- read_predictors()
+example <- as.data.frame(as.list(setNames(rep(NA_real_,nrow(spec)),spec$variable)))
+example$AGEGROUP <- 2; example$MENOSTAT <- 2; example$HISTGRAD <- 2
+example$metastatic_sites <- 2; example$ECOG_ECOG_latest <- 1; example$ECOG_ECOG_change <- 0
+example$VS_BMI_latest <- 25; example$QS1_SCORE1_latest <- 65; example$PriorMED_record_count <- 1
+h <- project_config$horizons_days; grid <- sort(unique(c(0,seq(30,max(h),30),h)))
+reg <- model_registry()
+curves <- do.call(rbind,lapply(names(m),function(k) data.frame(model=k,day=grid,survival=as.numeric(reg[[k]]$predict(m[[k]],example,grid)$survival))))
+knitr::kable(subset(curves,day %in% h),digits=3)
+ggplot(curves,aes(day,survival,colour=model))+geom_step()+coord_cartesian(ylim=c(0,1))+theme_minimal()+labs(x="Days after landmark",y="Probability of no documented progression")
+```
+
+A fictional profile tests the prediction interface; it is not a clinical recommendation. Curves are shown on a common 30-day grid.
+
+```{r}
+sessionInfo()
+```

@@ -1,0 +1,111 @@
+---
+title: "Synthetic data assessment"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+```{r setup, message=FALSE}
+source("config/project.R")
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.6)
+out <- file.path(project_config$result_dir,"synthetic")
+read_result <- function(x) read.csv(file.path(out,paste0(x,".csv")),stringsAsFactors=FALSE)
+knitr::kable(read_result("assessment_partitions"))
+```
+
+Distributional checks compare reference development with the generated cohort. Prediction experiments use held-out patients from each source. Reference holdout patients were not used to fit the synthesis engine. These are point estimates from one reference split and one synthetic draw.
+
+## Marginal distributions and missingness
+
+```{r}
+f <- read_result("variable_fidelity")
+med <- function(x) if(any(is.finite(x))) median(x[is.finite(x)]) else NA_real_
+knitr::kable(do.call(rbind,lapply(split(f,f$table),function(d) data.frame(table=d$table[1],KS=med(d$KS),TV=med(d$TV),absolute_missing_difference=med(abs(d$missing_difference))))),digits=3)
+v <- read_result("feature_fidelity")
+knitr::kable(v,digits=3)
+ggplot(v,aes(reference_missing,synthetic_missing))+geom_abline(linetype=2)+geom_point()+coord_equal(xlim=c(0,1),ylim=c(0,1))+theme_minimal()+labs(x="Reference missing fraction",y="Synthetic missing fraction")
+```
+
+KS distance is calculated on observed numerical values; total variation includes the missing category for coded variables. Missingness differences are shown separately. Lower distances indicate closer marginal agreement, but they do not establish joint fidelity.
+
+## Multivariable and missingness dependence
+
+```{r}
+for(n in c("correlation_fidelity","missingness_fidelity")) {
+  a <- read_result(n)
+  print(ggplot(a,aes(reference,synthetic))+geom_abline(linetype=2)+geom_point(na.rm=TRUE)+coord_equal(xlim=c(-1,1),ylim=c(-1,1))+theme_minimal()+labs(title=n,x="Reference Spearman correlation",y="Synthetic Spearman correlation"))
+  cat("Undefined pairs:",sum(!is.finite(a$difference)),"\n")
+}
+```
+
+Correlations of missingness indicators summarize pairwise co-missingness. Undefined pairs (including constants) are not treated as zero. Spearman correlations are restricted to numerical model predictors for the value-based comparison.
+
+## Related records and longitudinal structure
+
+```{r}
+r <- read_result("relational_fidelity")
+knitr::kable(r,digits=3)
+ggplot(r,aes(reference_coverage,synthetic_coverage,label=table))+geom_abline(linetype=2)+geom_point()+geom_text(nudge_y=.02,check_overlap=TRUE)+coord_equal(xlim=c(0,1),ylim=c(0,1))+theme_minimal()+labs(x="Reference patient coverage",y="Synthetic patient coverage")
+l <- read_result("longitudinal_fidelity")
+knitr::kable(l,digits=3)
+```
+
+Coverage and count distributions include patients without records. Longitudinal changes, within-patient SD and gaps use patients with at least two observed dated measurements. The table includes the denominator to show differences in availability.
+
+## Survival distribution and association fidelity
+
+```{r}
+knitr::kable(read_result("survival_summary"),digits=3)
+knitr::kable(read_result("survival_horizons"),digits=3)
+ggplot(read_result("survival_curve"),aes(time,survival,colour=sample))+geom_step()+coord_cartesian(ylim=c(0,1))+theme_minimal()+labs(x="Days after landmark",y="Event-free probability",colour=NULL)
+a <- read_result("association_fidelity")
+knitr::kable(a,digits=3)
+ggplot(a,aes(logHR_reference,logHR_synthetic))+geom_abline(linetype=2)+geom_point(na.rm=TRUE)+theme_minimal()+labs(x="Reference log HR",y="Synthetic log HR")
+```
+
+The univariable log hazard ratios use the same reference-development SD for continuous predictors and common factor levels. Unstable or unsupported fits are omitted rather than presented as comparable. They are descriptive associations, not causal estimates.
+
+## Predictive utility
+
+```{r}
+knitr::kable(read_result("transfer_fit_warnings"))
+p <- read_result("transfer_metrics")
+knitr::kable(p,digits=3)
+a <- subset(p,metric %in% c("Time-dependent AUC","IPCW Brier"))
+ggplot(a,aes(horizon,value,colour=training,group=training))+geom_line()+geom_point()+facet_grid(metric+evaluation~model,scales="free_y")+theme_minimal()+labs(x="Days after landmark",y="Estimate",colour="Training source")
+knitr::kable(read_result("transfer_differences"),digits=3)
+if(file.exists(file.path(out,"transfer_roc.csv"))) {
+  r <- subset(read_result("transfer_roc"),horizon==365)
+  if(nrow(r)) print(ggplot(r,aes(fpr,tpr,colour=training))+geom_abline(linetype=2)+geom_path()+facet_grid(evaluation~model)+coord_equal(xlim=c(0,1),ylim=c(0,1))+theme_minimal()+labs(x="False positive rate",y="True positive rate at 12 months",colour="Training source"))
+}
+```
+
+TRTR: reference training/reference holdout. TSTS: synthetic training/synthetic holdout. TSTR: synthetic training/reference holdout. TRTS: reference training/synthetic holdout. Comparisons on the same target holdout use the target-development censoring distribution. Unsupported horizons are reported as missing. The default training sample sizes differ, so performance differences reflect both sample size and data synthesis. Differences are synthetic-trained minus reference-trained, not superiority tests; intervals for transfer differences are not yet implemented.
+
+```{r}
+if(file.exists(file.path(out,"transfer_calibration.csv"))) {
+  a <- read_result("transfer_calibration")
+  print(ggplot(a,aes(predicted,observed,colour=training,group=training))+geom_abline(linetype=2)+geom_line()+geom_point()+facet_grid(evaluation+factor(horizon)~model)+coord_equal(xlim=c(0,1),ylim=c(0,1))+theme_minimal()+labs(colour="Training source",x="Predicted risk",y="Observed risk"))
+}
+if(file.exists(file.path(out,"transfer_dca.csv"))) {
+  d <- read_result("transfer_dca"); d <- subset(d,horizon==365)
+  if(nrow(d)) print(ggplot(d,aes(threshold,model_nb,colour=training))+geom_line()+geom_line(aes(y=all),colour="grey50",linetype=2)+geom_hline(yintercept=0,linetype=3)+facet_grid(evaluation~model)+theme_minimal()+labs(x="Risk threshold",y="Net benefit at 12 months",colour="Training source"))
+}
+```
+
+Decision curves are illustrative because a specific clinical action has not been defined. Evaluation describes the chosen reference population and does not establish clinical utility in a new setting.
+
+## Disclosure diagnostics
+
+```{r}
+knitr::kable(read_result("disclosure_diagnostics"),digits=4)
+knitr::kable(read_result("exact_table_matches"),digits=4)
+```
+
+Distances are computed on the 17 fixed predictors using reference-development ranges for numerical fields, categorical mismatch, and missingness mismatch. An independent reference holdout provides a comparison. Selected-feature matches and exact raw table-row matches (excluding identifiers) are separate diagnostics. Short coded tables can have high exact-match rates without implying that an entire patient was copied. Small distances can signal potential copying, but no threshold establishes anonymity. This assessment is not a membership-inference attack, formal privacy audit, or publication approval. Real-reference synthesis and all derived outputs must remain private pending separate release authorization and disclosure review.
+
+```{r}
+sessionInfo()
+```

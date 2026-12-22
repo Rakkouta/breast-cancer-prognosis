@@ -1,0 +1,48 @@
+---
+title: "Model interpretation"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+Use the locked development fits to describe how predictions depend on their inputs. No holdout-based feature selection is performed.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=5)
+out <- file.path(project_config$result_dir,"interpretation")
+imp <- read.csv(file.path(out,"permutation.csv")); pd <- read.csv(file.path(out,"partial_dependence.csv")); co <- read.csv(file.path(out,"cox_coefficients.csv"))
+```
+
+## Cox coefficients
+
+```{r}
+knitr::kable(co,digits=3)
+co <- subset(co,is.finite(lower)&is.finite(upper)&lower>0)
+if(nrow(co)) ggplot(co,aes(HR,reorder(term,HR)))+geom_vline(xintercept=1,linetype=2)+geom_segment(aes(x=lower,xend=upper,yend=reorder(term,HR)))+geom_point()+scale_x_log10()+theme_minimal()+labs(x="Hazard ratio",y=NULL)
+```
+
+Numerical coefficients are per training standard deviation after imputation. Estimates describe the model and are not causal associations.
+
+## Grouped permutation importance
+
+```{r}
+knitr::kable(imp,digits=4)
+ggplot(imp,aes(mean_delta_brier,reorder(variable,mean_delta_brier)))+geom_vline(xintercept=0,linetype=2)+geom_point()+facet_wrap(~model)+theme_minimal()+labs(x="Change in 365-day Brier score",y=NULL)
+```
+
+Permute each original predictor as one group, including its missing values, five times on development data and apply the fixed preprocessing and model. Importance is the increase in apparent Brier score. It may be optimistic; correlated predictors and implausible combinations can distort it. Negative values are possible. The permutation SD is Monte Carlo variation, not an uncertainty interval.
+
+## Partial dependence
+
+```{r}
+if(nrow(pd)) ggplot(pd,aes(value,risk,colour=model))+geom_line()+geom_point()+facet_wrap(~variable,scales="free_x")+theme_minimal()+labs(x="Original predictor value",y="Mean predicted 365-day risk")
+```
+
+Change one raw input across its development quantiles while retaining other inputs and average the predicted risks. This is a model sensitivity display, not a causal dose-response curve. It may evaluate combinations uncommon in the data.
+
+```{r}
+sessionInfo()
+```

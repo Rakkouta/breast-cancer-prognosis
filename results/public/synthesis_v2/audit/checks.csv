@@ -1,0 +1,700 @@
+"table","rule","severity","flagged"
+"main","missing ID","error",0
+"main","duplicate nonmissing ID (excess rows)","error",0
+"main","invalid event","error",0
+"main","invalid landmark follow-up","error",0
+"main","unexpected study type","error",0
+"main","exact duplicate rows (excess)","review",0
+"main","STUDYTYPE nonfinite (excluding NA)","error",0
+"main","ETHNIC nonfinite (excluding NA)","error",0
+"main","MENOSTAT nonfinite (excluding NA)","error",0
+"main","AGEGROUP nonfinite (excluding NA)","error",0
+"main","STAGEINIT nonfinite (excluding NA)","error",0
+"main","STAGEINITDAY nonfinite (excluding NA)","error",0
+"main","STAGEINITDAY after landmark","error",0
+"main","STAGEBSL nonfinite (excluding NA)","error",0
+"main","META nonfinite (excluding NA)","error",0
+"main","LOC nonfinite (excluding NA)","error",0
+"main","METALOC1 nonfinite (excluding NA)","error",0
+"main","METALOC2 nonfinite (excluding NA)","error",0
+"main","METALOC3 nonfinite (excluding NA)","error",0
+"main","METALOC4 nonfinite (excluding NA)","error",0
+"main","METALOC5 nonfinite (excluding NA)","error",0
+"main","METALOC6 nonfinite (excluding NA)","error",0
+"main","RECSTATUS1 nonfinite (excluding NA)","error",0
+"main","RECSTATUS2 nonfinite (excluding NA)","error",0
+"main","RECSTATUS3 nonfinite (excluding NA)","error",0
+"main","HISTGRAD nonfinite (excluding NA)","error",0
+"main","AEACNRIB nonfinite (excluding NA)","error",0
+"main","SAECOUNT nonfinite (excluding NA)","error",0
+"main","SAESOC_1 nonfinite (excluding NA)","error",0
+"main","SAESOC_2 nonfinite (excluding NA)","error",0
+"main","SAESOC_3 nonfinite (excluding NA)","error",0
+"main","SAESOC_4 nonfinite (excluding NA)","error",0
+"main","SAESOC_5 nonfinite (excluding NA)","error",0
+"main","SAESOC_6 nonfinite (excluding NA)","error",0
+"main","SAESOC_7 nonfinite (excluding NA)","error",0
+"main","SAESOC_8 nonfinite (excluding NA)","error",0
+"main","SAESOC_9 nonfinite (excluding NA)","error",0
+"main","SAESOC_10 nonfinite (excluding NA)","error",0
+"main","SAESOC_11 nonfinite (excluding NA)","error",0
+"main","SAESOC_12 nonfinite (excluding NA)","error",0
+"main","SAESOC_13 nonfinite (excluding NA)","error",0
+"main","SAESOC_14 nonfinite (excluding NA)","error",0
+"main","SAESOC_15 nonfinite (excluding NA)","error",0
+"main","SAESOC_16 nonfinite (excluding NA)","error",0
+"main","SAESOC_17 nonfinite (excluding NA)","error",0
+"main","SAEHLG_1 nonfinite (excluding NA)","error",0
+"main","SAEHLG_2 nonfinite (excluding NA)","error",0
+"main","SAEHLG_3 nonfinite (excluding NA)","error",0
+"main","SAEHLG_4 nonfinite (excluding NA)","error",0
+"main","SAEHLG_5 nonfinite (excluding NA)","error",0
+"main","SAEHLG_6 nonfinite (excluding NA)","error",0
+"main","SAEHLG_7 nonfinite (excluding NA)","error",0
+"main","SAEHLG_8 nonfinite (excluding NA)","error",0
+"main","SAEHLG_9 nonfinite (excluding NA)","error",0
+"main","SAEHLG_10 nonfinite (excluding NA)","error",0
+"main","SAEHLG_11 nonfinite (excluding NA)","error",0
+"main","SAEHLG_12 nonfinite (excluding NA)","error",0
+"main","SAEHLG_14 nonfinite (excluding NA)","error",0
+"main","SAEHLG_15 nonfinite (excluding NA)","error",0
+"main","SAEHLG_16 nonfinite (excluding NA)","error",0
+"main","SAEHLG_17 nonfinite (excluding NA)","error",0
+"main","SAEHLG_18 nonfinite (excluding NA)","error",0
+"main","SAEHLG_19 nonfinite (excluding NA)","error",0
+"main","SAEHLG_20 nonfinite (excluding NA)","error",0
+"main","SAEHLG_21 nonfinite (excluding NA)","error",0
+"main","SAEHLG_23 nonfinite (excluding NA)","error",0
+"main","SAEHLG_24 nonfinite (excluding NA)","error",0
+"main","SAEHLG_25 nonfinite (excluding NA)","error",0
+"main","SAEHLG_26 nonfinite (excluding NA)","error",0
+"main","SAEHLG_27 nonfinite (excluding NA)","error",0
+"main","SAEHLG_28 nonfinite (excluding NA)","error",0
+"main","SAEHLG_29 nonfinite (excluding NA)","error",0
+"main","SAEHLG_30 nonfinite (excluding NA)","error",0
+"main","SAEHLG_31 nonfinite (excluding NA)","error",0
+"main","SAEHLG_32 nonfinite (excluding NA)","error",0
+"main","SAEHLG_33 nonfinite (excluding NA)","error",0
+"main","SAEHLG_34 nonfinite (excluding NA)","error",0
+"main","SAEHLG_35 nonfinite (excluding NA)","error",0
+"main","SAEHLG_36 nonfinite (excluding NA)","error",0
+"main","SAEHLG_37 nonfinite (excluding NA)","error",0
+"main","SAEHLG_38 nonfinite (excluding NA)","error",0
+"main","SAEHLG_39 nonfinite (excluding NA)","error",0
+"main","SAEHLG_40 nonfinite (excluding NA)","error",0
+"main","SAEHLG_41 nonfinite (excluding NA)","error",0
+"main","CTCCOUNT nonfinite (excluding NA)","error",0
+"main","CTCSOC_1 nonfinite (excluding NA)","error",0
+"main","CTCSOC_2 nonfinite (excluding NA)","error",0
+"main","CTCSOC_3 nonfinite (excluding NA)","error",0
+"main","CTCSOC_4 nonfinite (excluding NA)","error",0
+"main","CTCSOC_5 nonfinite (excluding NA)","error",0
+"main","CTCSOC_6 nonfinite (excluding NA)","error",0
+"main","CTCSOC_7 nonfinite (excluding NA)","error",0
+"main","CTCSOC_8 nonfinite (excluding NA)","error",0
+"main","CTCSOC_9 nonfinite (excluding NA)","error",0
+"main","CTCSOC_10 nonfinite (excluding NA)","error",0
+"main","CTCSOC_11 nonfinite (excluding NA)","error",0
+"main","CTCSOC_12 nonfinite (excluding NA)","error",0
+"main","CTCSOC_13 nonfinite (excluding NA)","error",0
+"main","CTCSOC_14 nonfinite (excluding NA)","error",0
+"main","CTCSOC_15 nonfinite (excluding NA)","error",0
+"main","CTCSOC_16 nonfinite (excluding NA)","error",0
+"main","CTCSOC_17 nonfinite (excluding NA)","error",0
+"main","CTCHLG_1 nonfinite (excluding NA)","error",0
+"main","CTCHLG_2 nonfinite (excluding NA)","error",0
+"main","CTCHLG_3 nonfinite (excluding NA)","error",0
+"main","CTCHLG_4 nonfinite (excluding NA)","error",0
+"main","CTCHLG_5 nonfinite (excluding NA)","error",0
+"main","CTCHLG_6 nonfinite (excluding NA)","error",0
+"main","CTCHLG_7 nonfinite (excluding NA)","error",0
+"main","CTCHLG_8 nonfinite (excluding NA)","error",0
+"main","CTCHLG_9 nonfinite (excluding NA)","error",0
+"main","CTCHLG_10 nonfinite (excluding NA)","error",0
+"main","CTCHLG_11 nonfinite (excluding NA)","error",0
+"main","CTCHLG_12 nonfinite (excluding NA)","error",0
+"main","CTCHLG_13 nonfinite (excluding NA)","error",0
+"main","CTCHLG_14 nonfinite (excluding NA)","error",0
+"main","CTCHLG_15 nonfinite (excluding NA)","error",0
+"main","CTCHLG_16 nonfinite (excluding NA)","error",0
+"main","CTCHLG_17 nonfinite (excluding NA)","error",0
+"main","CTCHLG_18 nonfinite (excluding NA)","error",0
+"main","CTCHLG_19 nonfinite (excluding NA)","error",0
+"main","CTCHLG_20 nonfinite (excluding NA)","error",0
+"main","CTCHLG_21 nonfinite (excluding NA)","error",0
+"main","CTCHLG_22 nonfinite (excluding NA)","error",0
+"main","CTCHLG_23 nonfinite (excluding NA)","error",0
+"main","CTCHLG_24 nonfinite (excluding NA)","error",0
+"main","CTCHLG_25 nonfinite (excluding NA)","error",0
+"main","MHCOUNT nonfinite (excluding NA)","error",0
+"main","MHSOC_1 nonfinite (excluding NA)","error",0
+"main","MHSOC_2 nonfinite (excluding NA)","error",0
+"main","MHSOC_3 nonfinite (excluding NA)","error",0
+"main","MHSOC_4 nonfinite (excluding NA)","error",0
+"main","MHSOC_5 nonfinite (excluding NA)","error",0
+"main","MHSOC_6 nonfinite (excluding NA)","error",0
+"main","MHSOC_7 nonfinite (excluding NA)","error",0
+"main","MHSOC_8 nonfinite (excluding NA)","error",0
+"main","MHSOC_9 nonfinite (excluding NA)","error",0
+"main","MHSOC_10 nonfinite (excluding NA)","error",0
+"main","MHSOC_11 nonfinite (excluding NA)","error",0
+"main","MHSOC_12 nonfinite (excluding NA)","error",0
+"main","MHSOC_13 nonfinite (excluding NA)","error",0
+"main","MHSOC_14 nonfinite (excluding NA)","error",0
+"main","MHSOC_15 nonfinite (excluding NA)","error",0
+"main","MHSOC_16 nonfinite (excluding NA)","error",0
+"main","MHSOC_17 nonfinite (excluding NA)","error",0
+"main","MHSOC_18 nonfinite (excluding NA)","error",0
+"main","MHSOC_19 nonfinite (excluding NA)","error",0
+"main","MHSOC_20 nonfinite (excluding NA)","error",0
+"main","MHSOC_21 nonfinite (excluding NA)","error",0
+"main","MHSOC_22 nonfinite (excluding NA)","error",0
+"main","MHSOC_23 nonfinite (excluding NA)","error",0
+"main","MHSOC_24 nonfinite (excluding NA)","error",0
+"main","MHHLG_1 nonfinite (excluding NA)","error",0
+"main","MHHLG_2 nonfinite (excluding NA)","error",0
+"main","MHHLG_3 nonfinite (excluding NA)","error",0
+"main","MHHLG_4 nonfinite (excluding NA)","error",0
+"main","MHHLG_5 nonfinite (excluding NA)","error",0
+"main","MHHLG_6 nonfinite (excluding NA)","error",0
+"main","MHHLG_7 nonfinite (excluding NA)","error",0
+"main","MHHLG_8 nonfinite (excluding NA)","error",0
+"main","MHHLG_9 nonfinite (excluding NA)","error",0
+"main","MHHLG_10 nonfinite (excluding NA)","error",0
+"main","MHHLG_11 nonfinite (excluding NA)","error",0
+"main","MHHLG_12 nonfinite (excluding NA)","error",0
+"main","MHHLG_13 nonfinite (excluding NA)","error",0
+"main","MHHLG_14 nonfinite (excluding NA)","error",0
+"main","MHHLG_15 nonfinite (excluding NA)","error",0
+"main","MHHLG_16 nonfinite (excluding NA)","error",0
+"main","MHHLG_17 nonfinite (excluding NA)","error",0
+"main","MHHLG_18 nonfinite (excluding NA)","error",0
+"main","MHHLG_19 nonfinite (excluding NA)","error",0
+"main","MHHLG_20 nonfinite (excluding NA)","error",0
+"main","MHHLG_21 nonfinite (excluding NA)","error",0
+"main","MHHLG_22 nonfinite (excluding NA)","error",0
+"main","MHHLG_23 nonfinite (excluding NA)","error",0
+"main","MHHLG_24 nonfinite (excluding NA)","error",0
+"main","MHHLG_25 nonfinite (excluding NA)","error",0
+"main","MHHLG_26 nonfinite (excluding NA)","error",0
+"main","MHHLG_27 nonfinite (excluding NA)","error",0
+"main","MHHLG_28 nonfinite (excluding NA)","error",0
+"main","MHHLG_29 nonfinite (excluding NA)","error",0
+"main","MHHLG_30 nonfinite (excluding NA)","error",0
+"main","MHHLG_31 nonfinite (excluding NA)","error",0
+"main","MHHLG_32 nonfinite (excluding NA)","error",0
+"main","MHHLG_33 nonfinite (excluding NA)","error",0
+"main","MHHLG_34 nonfinite (excluding NA)","error",0
+"main","MHHLG_35 nonfinite (excluding NA)","error",0
+"main","MHHLG_36 nonfinite (excluding NA)","error",0
+"main","MHHLG_37 nonfinite (excluding NA)","error",0
+"main","MHHLG_38 nonfinite (excluding NA)","error",0
+"main","MHHLG_39 nonfinite (excluding NA)","error",0
+"main","MHHLG_40 nonfinite (excluding NA)","error",0
+"main","MHHLG_41 nonfinite (excluding NA)","error",0
+"main","MHHLG_42 nonfinite (excluding NA)","error",0
+"main","MHHLG_43 nonfinite (excluding NA)","error",0
+"main","MHHLG_44 nonfinite (excluding NA)","error",0
+"main","MHHLG_45 nonfinite (excluding NA)","error",0
+"main","MHHLG_46 nonfinite (excluding NA)","error",0
+"main","MHHLG_47 nonfinite (excluding NA)","error",0
+"main","MHHLG_48 nonfinite (excluding NA)","error",0
+"main","MHHLG_49 nonfinite (excluding NA)","error",0
+"main","MHHLG_50 nonfinite (excluding NA)","error",0
+"main","MHHLG_51 nonfinite (excluding NA)","error",0
+"main","MHHLG_52 nonfinite (excluding NA)","error",0
+"main","MHHLG_53 nonfinite (excluding NA)","error",0
+"main","MHHLG_54 nonfinite (excluding NA)","error",0
+"main","MHHLG_55 nonfinite (excluding NA)","error",0
+"main","MHHLG_56 nonfinite (excluding NA)","error",0
+"main","MHHLG_57 nonfinite (excluding NA)","error",0
+"main","MHHLG_58 nonfinite (excluding NA)","error",0
+"main","MHHLG_59 nonfinite (excluding NA)","error",0
+"main","MHHLG_60 nonfinite (excluding NA)","error",0
+"main","MHHLG_61 nonfinite (excluding NA)","error",0
+"main","MHHLG_62 nonfinite (excluding NA)","error",0
+"main","MHHLG_63 nonfinite (excluding NA)","error",0
+"main","MHHLG_64 nonfinite (excluding NA)","error",0
+"main","MHHLG_65 nonfinite (excluding NA)","error",0
+"main","MHHLG_66 nonfinite (excluding NA)","error",0
+"main","MHHLG_67 nonfinite (excluding NA)","error",0
+"main","MHHLG_68 nonfinite (excluding NA)","error",0
+"main","MHHLG_69 nonfinite (excluding NA)","error",0
+"main","MHHLG_70 nonfinite (excluding NA)","error",0
+"main","MHHLG_71 nonfinite (excluding NA)","error",0
+"main","MHHLG_72 nonfinite (excluding NA)","error",0
+"main","CMCOUNT nonfinite (excluding NA)","error",0
+"main","CMATC_1 nonfinite (excluding NA)","error",0
+"main","CMATC_2 nonfinite (excluding NA)","error",0
+"main","CMATC_3 nonfinite (excluding NA)","error",0
+"main","CMATC_4 nonfinite (excluding NA)","error",0
+"main","CMATC_5 nonfinite (excluding NA)","error",0
+"main","CMATC_6 nonfinite (excluding NA)","error",0
+"main","CMATC_7 nonfinite (excluding NA)","error",0
+"main","CMATC_8 nonfinite (excluding NA)","error",0
+"main","CMATC_9 nonfinite (excluding NA)","error",0
+"main","CMATC_10 nonfinite (excluding NA)","error",0
+"main","CMATC_11 nonfinite (excluding NA)","error",0
+"main","CMATC_12 nonfinite (excluding NA)","error",0
+"main","CMATC_13 nonfinite (excluding NA)","error",0
+"main","CMATC_14 nonfinite (excluding NA)","error",0
+"main","CMATC_15 nonfinite (excluding NA)","error",0
+"main","CMATC_16 nonfinite (excluding NA)","error",0
+"main","CMATC_17 nonfinite (excluding NA)","error",0
+"main","CMATC_18 nonfinite (excluding NA)","error",0
+"main","CMATC_19 nonfinite (excluding NA)","error",0
+"main","CMATC_20 nonfinite (excluding NA)","error",0
+"main","CMATC_21 nonfinite (excluding NA)","error",0
+"main","CMATC_22 nonfinite (excluding NA)","error",0
+"main","CMATC_23 nonfinite (excluding NA)","error",0
+"main","CMATC_24 nonfinite (excluding NA)","error",0
+"main","CMATC_25 nonfinite (excluding NA)","error",0
+"main","CMATC_26 nonfinite (excluding NA)","error",0
+"main","CMATC_27 nonfinite (excluding NA)","error",0
+"main","CMATC_28 nonfinite (excluding NA)","error",0
+"main","CMATC_29 nonfinite (excluding NA)","error",0
+"main","CMATC_30 nonfinite (excluding NA)","error",0
+"main","CMATC_31 nonfinite (excluding NA)","error",0
+"main","CMATC_32 nonfinite (excluding NA)","error",0
+"main","CMATC_33 nonfinite (excluding NA)","error",0
+"main","CMATC_34 nonfinite (excluding NA)","error",0
+"main","CMATC_35 nonfinite (excluding NA)","error",0
+"main","CMATC_36 nonfinite (excluding NA)","error",0
+"main","CMATC_37 nonfinite (excluding NA)","error",0
+"main","CMATC_38 nonfinite (excluding NA)","error",0
+"main","CMATC_39 nonfinite (excluding NA)","error",0
+"main","CMATC_40 nonfinite (excluding NA)","error",0
+"main","CMATC_41 nonfinite (excluding NA)","error",0
+"main","CMATC_42 nonfinite (excluding NA)","error",0
+"main","CMATC_43 nonfinite (excluding NA)","error",0
+"main","CMATC_44 nonfinite (excluding NA)","error",0
+"main","CMATC_45 nonfinite (excluding NA)","error",0
+"main","CMATC_46 nonfinite (excluding NA)","error",0
+"main","CMATC_47 nonfinite (excluding NA)","error",0
+"main","CMATC_48 nonfinite (excluding NA)","error",0
+"main","CMATC_49 nonfinite (excluding NA)","error",0
+"main","CMATC_50 nonfinite (excluding NA)","error",0
+"main","CMATC_51 nonfinite (excluding NA)","error",0
+"main","CMATC_52 nonfinite (excluding NA)","error",0
+"main","CMATC_53 nonfinite (excluding NA)","error",0
+"main","CMATC_54 nonfinite (excluding NA)","error",0
+"main","CMATC_55 nonfinite (excluding NA)","error",0
+"main","CMATC_56 nonfinite (excluding NA)","error",0
+"main","CMATC_57 nonfinite (excluding NA)","error",0
+"main","CMATC_58 nonfinite (excluding NA)","error",0
+"main","CMATC_59 nonfinite (excluding NA)","error",0
+"main","CMATC_60 nonfinite (excluding NA)","error",0
+"main","CMATC_61 nonfinite (excluding NA)","error",0
+"main","CMATC_62 nonfinite (excluding NA)","error",0
+"main","CMATC_63 nonfinite (excluding NA)","error",0
+"main","CMATC_64 nonfinite (excluding NA)","error",0
+"main","CMATC_66 nonfinite (excluding NA)","error",0
+"main","CMATC_67 nonfinite (excluding NA)","error",0
+"main","CMATC_68 nonfinite (excluding NA)","error",0
+"main","CMATC_69 nonfinite (excluding NA)","error",0
+"main","CMATC_70 nonfinite (excluding NA)","error",0
+"main","THERAPY1 nonfinite (excluding NA)","error",0
+"main","THERAPY2 nonfinite (excluding NA)","error",0
+"main","THERAPY3 nonfinite (excluding NA)","error",0
+"main","THERAPY4 nonfinite (excluding NA)","error",0
+"main","THERAPY5 nonfinite (excluding NA)","error",0
+"main","PROGRESS nonfinite (excluding NA)","error",0
+"main","PROGRESSDAY nonfinite (excluding NA)","error",0
+"ECG","exact duplicate rows (excess)","review",0
+"ECG","missing ID","error",0
+"ECG","ID not in main","error",0
+"ECG","ECGDAY nonfinite (excluding NA)","error",0
+"ECG","ECGDAY after landmark","error",0
+"ECG","QTCFTIME nonfinite (excluding NA)","error",0
+"ECG","QTINTERV nonfinite (excluding NA)","error",0
+"ECG","QTINTERCAT nonfinite (excluding NA)","error",0
+"ECG","QRSINTERV nonfinite (excluding NA)","error",0
+"ECG","PRINTERV nonfinite (excluding NA)","error",0
+"ECG","RRINTERV nonfinite (excluding NA)","error",0
+"ECG","EGHEARTRAT nonfinite (excluding NA)","error",0
+"ECOG","exact duplicate rows (excess)","review",209
+"ECOG","missing ID","error",0
+"ECOG","ID not in main","error",0
+"ECOG","ECOGDAY nonfinite (excluding NA)","error",0
+"ECOG","ECOGDAY after landmark","error",0
+"ECOG","ECOG nonfinite (excluding NA)","error",0
+"PriorMED","exact duplicate rows (excess)","review",1
+"PriorMED","missing ID","error",0
+"PriorMED","ID not in main","error",0
+"PriorMED","PTMEDNAM nonfinite (excluding NA)","error",0
+"PriorMED","PTMEDSTARTDAY nonfinite (excluding NA)","error",0
+"PriorMED","PTMEDSTARTDAY after landmark","error",0
+"PriorMED","PTMEDENDDAY nonfinite (excluding NA)","error",0
+"PriorMED","PTMEDENDDAY after landmark","error",0
+"PriorMED","PTMEDSET nonfinite (excluding NA)","error",0
+"PriorMED","PTMEDBRESP nonfinite (excluding NA)","error",0
+"PriorMED","PTMEDREAS nonfinite (excluding NA)","error",0
+"PriorRAD","exact duplicate rows (excess)","review",0
+"PriorRAD","missing ID","error",0
+"PriorRAD","ID not in main","error",0
+"PriorRAD","RADIOSTARTDAY nonfinite (excluding NA)","error",0
+"PriorRAD","RADIOSTARTDAY after landmark","error",0
+"PriorRAD","RADIOENDDAY nonfinite (excluding NA)","error",0
+"PriorRAD","RADIOENDDAY after landmark","error",0
+"PriorRAD","RADIOSET nonfinite (excluding NA)","error",0
+"PriorRAD","RADIOLOC nonfinite (excluding NA)","error",0
+"PriorSUR","exact duplicate rows (excess)","review",13
+"PriorSUR","missing ID","error",0
+"PriorSUR","ID not in main","error",0
+"PriorSUR","SURGERYDAY nonfinite (excluding NA)","error",0
+"PriorSUR","SURGERYDAY after landmark","error",0
+"PriorSUR","SURGERYRESIDIS nonfinite (excluding NA)","error",0
+"QS1","exact duplicate rows (excess)","review",0
+"QS1","missing ID","error",0
+"QS1","ID not in main","error",0
+"QS1","QSDAY nonfinite (excluding NA)","error",0
+"QS1","QSDAY after landmark","error",0
+"QS1","SCORE1 nonfinite (excluding NA)","error",0
+"QS1","SCORE2 nonfinite (excluding NA)","error",0
+"QS1","SCORE3 nonfinite (excluding NA)","error",0
+"QS2","exact duplicate rows (excess)","review",0
+"QS2","missing ID","error",0
+"QS2","ID not in main","error",0
+"QS2","QSDAY nonfinite (excluding NA)","error",0
+"QS2","QSDAY after landmark","error",0
+"QS2","SCORE4 nonfinite (excluding NA)","error",0
+"QS2","SCORE5 nonfinite (excluding NA)","error",0
+"VS","exact duplicate rows (excess)","review",0
+"VS","missing ID","error",0
+"VS","ID not in main","error",0
+"VS","VSTESTDAY nonfinite (excluding NA)","error",0
+"VS","VSTESTDAY after landmark","error",0
+"VS","HRTRATE nonfinite (excluding NA)","error",0
+"VS","DIABP nonfinite (excluding NA)","error",0
+"VS","SYSBP nonfinite (excluding NA)","error",0
+"VS","WEIGHT nonfinite (excluding NA)","error",0
+"VS","HEIGHT nonfinite (excluding NA)","error",0
+"main","STUDYTYPE undocumented code","review",0
+"main","ETHNIC undocumented code","review",0
+"main","MENOSTAT undocumented code","review",0
+"main","AGEGROUP undocumented code","review",0
+"main","STAGEINIT undocumented code","review",0
+"main","STAGEBSL undocumented code","review",0
+"main","HISTGRAD undocumented code","review",0
+"main","AEACNRIB undocumented code","review",0
+"main","META undocumented code","review",0
+"main","LOC undocumented code","review",0
+"main","METALOC1 undocumented code","review",0
+"main","METALOC2 undocumented code","review",0
+"main","METALOC3 undocumented code","review",0
+"main","METALOC4 undocumented code","review",0
+"main","METALOC5 undocumented code","review",0
+"main","METALOC6 undocumented code","review",0
+"main","RECSTATUS1 undocumented code","review",0
+"main","RECSTATUS2 undocumented code","review",0
+"main","RECSTATUS3 undocumented code","review",0
+"main","THERAPY1 undocumented code","review",0
+"main","THERAPY2 undocumented code","review",0
+"main","THERAPY3 undocumented code","review",0
+"main","THERAPY4 undocumented code","review",0
+"main","THERAPY5 undocumented code","review",0
+"ECOG","ECOG undocumented code","review",0
+"ECG","QTINTERCAT undocumented code","review",0
+"PriorMED","PTMEDNAM undocumented code","review",0
+"PriorMED","PTMEDSET undocumented code","review",0
+"PriorMED","PTMEDBRESP undocumented code","review",0
+"PriorMED","PTMEDREAS undocumented code","review",0
+"PriorRAD","RADIOSET undocumented code","review",0
+"PriorRAD","RADIOLOC undocumented code","review",0
+"PriorSUR","SURGERYRESIDIS undocumented code","review",0
+"QS1","SCORE1 outside 0–100","review",0
+"QS1","SCORE2 outside 0–100","review",0
+"QS1","SCORE3 outside 0–100","review",0
+"QS2","SCORE4 outside 0–100","review",0
+"QS2","SCORE5 outside 0–100","review",0
+"VS","HRTRATE nonpositive measurement","review",0
+"VS","DIABP nonpositive measurement","review",0
+"VS","SYSBP nonpositive measurement","review",0
+"VS","WEIGHT nonpositive measurement","review",0
+"VS","HEIGHT nonpositive measurement","review",0
+"ECG","QTCFTIME nonpositive measurement","review",0
+"ECG","QTINTERV nonpositive measurement","review",0
+"ECG","QRSINTERV nonpositive measurement","review",0
+"ECG","PRINTERV nonpositive measurement","review",0
+"ECG","RRINTERV nonpositive measurement","review",0
+"ECG","EGHEARTRAT nonpositive measurement","review",0
+"VS","systolic below diastolic","review",0
+"VS","missing assessment day","review",0
+"VS","repeated patient/day (excess)","review",311
+"ECG","missing assessment day","review",0
+"ECG","repeated patient/day (excess)","review",103
+"ECOG","missing assessment day","review",0
+"ECOG","repeated patient/day (excess)","review",404
+"QS1","missing assessment day","review",0
+"QS1","repeated patient/day (excess)","review",196
+"QS2","missing assessment day","review",0
+"QS2","repeated patient/day (excess)","review",189
+"PriorMED","end before start","review",0
+"PriorRAD","end before start","review",0
+"main","SAECOUNT negative or fractional count","review",0
+"main","SAESOC_1 negative or fractional count","review",0
+"main","SAESOC_2 negative or fractional count","review",0
+"main","SAESOC_3 negative or fractional count","review",0
+"main","SAESOC_4 negative or fractional count","review",0
+"main","SAESOC_5 negative or fractional count","review",0
+"main","SAESOC_6 negative or fractional count","review",0
+"main","SAESOC_7 negative or fractional count","review",0
+"main","SAESOC_8 negative or fractional count","review",0
+"main","SAESOC_9 negative or fractional count","review",0
+"main","SAESOC_10 negative or fractional count","review",0
+"main","SAESOC_11 negative or fractional count","review",0
+"main","SAESOC_12 negative or fractional count","review",0
+"main","SAESOC_13 negative or fractional count","review",0
+"main","SAESOC_14 negative or fractional count","review",0
+"main","SAESOC_15 negative or fractional count","review",0
+"main","SAESOC_16 negative or fractional count","review",0
+"main","SAESOC_17 negative or fractional count","review",0
+"main","SAEHLG_1 negative or fractional count","review",0
+"main","SAEHLG_2 negative or fractional count","review",0
+"main","SAEHLG_3 negative or fractional count","review",0
+"main","SAEHLG_4 negative or fractional count","review",0
+"main","SAEHLG_5 negative or fractional count","review",0
+"main","SAEHLG_6 negative or fractional count","review",0
+"main","SAEHLG_7 negative or fractional count","review",0
+"main","SAEHLG_8 negative or fractional count","review",0
+"main","SAEHLG_9 negative or fractional count","review",0
+"main","SAEHLG_10 negative or fractional count","review",0
+"main","SAEHLG_11 negative or fractional count","review",0
+"main","SAEHLG_12 negative or fractional count","review",0
+"main","SAEHLG_14 negative or fractional count","review",0
+"main","SAEHLG_15 negative or fractional count","review",0
+"main","SAEHLG_16 negative or fractional count","review",0
+"main","SAEHLG_17 negative or fractional count","review",0
+"main","SAEHLG_18 negative or fractional count","review",0
+"main","SAEHLG_19 negative or fractional count","review",0
+"main","SAEHLG_20 negative or fractional count","review",0
+"main","SAEHLG_21 negative or fractional count","review",0
+"main","SAEHLG_23 negative or fractional count","review",0
+"main","SAEHLG_24 negative or fractional count","review",0
+"main","SAEHLG_25 negative or fractional count","review",0
+"main","SAEHLG_26 negative or fractional count","review",0
+"main","SAEHLG_27 negative or fractional count","review",0
+"main","SAEHLG_28 negative or fractional count","review",0
+"main","SAEHLG_29 negative or fractional count","review",0
+"main","SAEHLG_30 negative or fractional count","review",0
+"main","SAEHLG_31 negative or fractional count","review",0
+"main","SAEHLG_32 negative or fractional count","review",0
+"main","SAEHLG_33 negative or fractional count","review",0
+"main","SAEHLG_34 negative or fractional count","review",0
+"main","SAEHLG_35 negative or fractional count","review",0
+"main","SAEHLG_36 negative or fractional count","review",0
+"main","SAEHLG_37 negative or fractional count","review",0
+"main","SAEHLG_38 negative or fractional count","review",0
+"main","SAEHLG_39 negative or fractional count","review",0
+"main","SAEHLG_40 negative or fractional count","review",0
+"main","SAEHLG_41 negative or fractional count","review",0
+"main","CTCCOUNT negative or fractional count","review",0
+"main","CTCSOC_1 negative or fractional count","review",0
+"main","CTCSOC_2 negative or fractional count","review",0
+"main","CTCSOC_3 negative or fractional count","review",0
+"main","CTCSOC_4 negative or fractional count","review",0
+"main","CTCSOC_5 negative or fractional count","review",0
+"main","CTCSOC_6 negative or fractional count","review",0
+"main","CTCSOC_7 negative or fractional count","review",0
+"main","CTCSOC_8 negative or fractional count","review",0
+"main","CTCSOC_9 negative or fractional count","review",0
+"main","CTCSOC_10 negative or fractional count","review",0
+"main","CTCSOC_11 negative or fractional count","review",0
+"main","CTCSOC_12 negative or fractional count","review",0
+"main","CTCSOC_13 negative or fractional count","review",0
+"main","CTCSOC_14 negative or fractional count","review",0
+"main","CTCSOC_15 negative or fractional count","review",0
+"main","CTCSOC_16 negative or fractional count","review",0
+"main","CTCSOC_17 negative or fractional count","review",0
+"main","CTCHLG_1 negative or fractional count","review",0
+"main","CTCHLG_2 negative or fractional count","review",0
+"main","CTCHLG_3 negative or fractional count","review",0
+"main","CTCHLG_4 negative or fractional count","review",0
+"main","CTCHLG_5 negative or fractional count","review",0
+"main","CTCHLG_6 negative or fractional count","review",0
+"main","CTCHLG_7 negative or fractional count","review",0
+"main","CTCHLG_8 negative or fractional count","review",0
+"main","CTCHLG_9 negative or fractional count","review",0
+"main","CTCHLG_10 negative or fractional count","review",0
+"main","CTCHLG_11 negative or fractional count","review",0
+"main","CTCHLG_12 negative or fractional count","review",0
+"main","CTCHLG_13 negative or fractional count","review",0
+"main","CTCHLG_14 negative or fractional count","review",0
+"main","CTCHLG_15 negative or fractional count","review",0
+"main","CTCHLG_16 negative or fractional count","review",0
+"main","CTCHLG_17 negative or fractional count","review",0
+"main","CTCHLG_18 negative or fractional count","review",0
+"main","CTCHLG_19 negative or fractional count","review",0
+"main","CTCHLG_20 negative or fractional count","review",0
+"main","CTCHLG_21 negative or fractional count","review",0
+"main","CTCHLG_22 negative or fractional count","review",0
+"main","CTCHLG_23 negative or fractional count","review",0
+"main","CTCHLG_24 negative or fractional count","review",0
+"main","CTCHLG_25 negative or fractional count","review",0
+"main","MHCOUNT negative or fractional count","review",0
+"main","MHSOC_1 negative or fractional count","review",0
+"main","MHSOC_2 negative or fractional count","review",0
+"main","MHSOC_3 negative or fractional count","review",0
+"main","MHSOC_4 negative or fractional count","review",0
+"main","MHSOC_5 negative or fractional count","review",0
+"main","MHSOC_6 negative or fractional count","review",0
+"main","MHSOC_7 negative or fractional count","review",0
+"main","MHSOC_8 negative or fractional count","review",0
+"main","MHSOC_9 negative or fractional count","review",0
+"main","MHSOC_10 negative or fractional count","review",0
+"main","MHSOC_11 negative or fractional count","review",0
+"main","MHSOC_12 negative or fractional count","review",0
+"main","MHSOC_13 negative or fractional count","review",0
+"main","MHSOC_14 negative or fractional count","review",0
+"main","MHSOC_15 negative or fractional count","review",0
+"main","MHSOC_16 negative or fractional count","review",0
+"main","MHSOC_17 negative or fractional count","review",0
+"main","MHSOC_18 negative or fractional count","review",0
+"main","MHSOC_19 negative or fractional count","review",0
+"main","MHSOC_20 negative or fractional count","review",0
+"main","MHSOC_21 negative or fractional count","review",0
+"main","MHSOC_22 negative or fractional count","review",0
+"main","MHSOC_23 negative or fractional count","review",0
+"main","MHSOC_24 negative or fractional count","review",0
+"main","MHHLG_1 negative or fractional count","review",0
+"main","MHHLG_2 negative or fractional count","review",0
+"main","MHHLG_3 negative or fractional count","review",0
+"main","MHHLG_4 negative or fractional count","review",0
+"main","MHHLG_5 negative or fractional count","review",0
+"main","MHHLG_6 negative or fractional count","review",0
+"main","MHHLG_7 negative or fractional count","review",0
+"main","MHHLG_8 negative or fractional count","review",0
+"main","MHHLG_9 negative or fractional count","review",0
+"main","MHHLG_10 negative or fractional count","review",0
+"main","MHHLG_11 negative or fractional count","review",0
+"main","MHHLG_12 negative or fractional count","review",0
+"main","MHHLG_13 negative or fractional count","review",0
+"main","MHHLG_14 negative or fractional count","review",0
+"main","MHHLG_15 negative or fractional count","review",0
+"main","MHHLG_16 negative or fractional count","review",0
+"main","MHHLG_17 negative or fractional count","review",0
+"main","MHHLG_18 negative or fractional count","review",0
+"main","MHHLG_19 negative or fractional count","review",0
+"main","MHHLG_20 negative or fractional count","review",0
+"main","MHHLG_21 negative or fractional count","review",0
+"main","MHHLG_22 negative or fractional count","review",0
+"main","MHHLG_23 negative or fractional count","review",0
+"main","MHHLG_24 negative or fractional count","review",0
+"main","MHHLG_25 negative or fractional count","review",0
+"main","MHHLG_26 negative or fractional count","review",0
+"main","MHHLG_27 negative or fractional count","review",0
+"main","MHHLG_28 negative or fractional count","review",0
+"main","MHHLG_29 negative or fractional count","review",0
+"main","MHHLG_30 negative or fractional count","review",0
+"main","MHHLG_31 negative or fractional count","review",0
+"main","MHHLG_32 negative or fractional count","review",0
+"main","MHHLG_33 negative or fractional count","review",0
+"main","MHHLG_34 negative or fractional count","review",0
+"main","MHHLG_35 negative or fractional count","review",0
+"main","MHHLG_36 negative or fractional count","review",0
+"main","MHHLG_37 negative or fractional count","review",0
+"main","MHHLG_38 negative or fractional count","review",0
+"main","MHHLG_39 negative or fractional count","review",0
+"main","MHHLG_40 negative or fractional count","review",0
+"main","MHHLG_41 negative or fractional count","review",0
+"main","MHHLG_42 negative or fractional count","review",0
+"main","MHHLG_43 negative or fractional count","review",0
+"main","MHHLG_44 negative or fractional count","review",0
+"main","MHHLG_45 negative or fractional count","review",0
+"main","MHHLG_46 negative or fractional count","review",0
+"main","MHHLG_47 negative or fractional count","review",0
+"main","MHHLG_48 negative or fractional count","review",0
+"main","MHHLG_49 negative or fractional count","review",0
+"main","MHHLG_50 negative or fractional count","review",0
+"main","MHHLG_51 negative or fractional count","review",0
+"main","MHHLG_52 negative or fractional count","review",0
+"main","MHHLG_53 negative or fractional count","review",0
+"main","MHHLG_54 negative or fractional count","review",0
+"main","MHHLG_55 negative or fractional count","review",0
+"main","MHHLG_56 negative or fractional count","review",0
+"main","MHHLG_57 negative or fractional count","review",0
+"main","MHHLG_58 negative or fractional count","review",0
+"main","MHHLG_59 negative or fractional count","review",0
+"main","MHHLG_60 negative or fractional count","review",0
+"main","MHHLG_61 negative or fractional count","review",0
+"main","MHHLG_62 negative or fractional count","review",0
+"main","MHHLG_63 negative or fractional count","review",0
+"main","MHHLG_64 negative or fractional count","review",0
+"main","MHHLG_65 negative or fractional count","review",0
+"main","MHHLG_66 negative or fractional count","review",0
+"main","MHHLG_67 negative or fractional count","review",0
+"main","MHHLG_68 negative or fractional count","review",0
+"main","MHHLG_69 negative or fractional count","review",0
+"main","MHHLG_70 negative or fractional count","review",0
+"main","MHHLG_71 negative or fractional count","review",0
+"main","MHHLG_72 negative or fractional count","review",0
+"main","CMCOUNT negative or fractional count","review",0
+"main","CMATC_1 negative or fractional count","review",0
+"main","CMATC_2 negative or fractional count","review",0
+"main","CMATC_3 negative or fractional count","review",0
+"main","CMATC_4 negative or fractional count","review",0
+"main","CMATC_5 negative or fractional count","review",0
+"main","CMATC_6 negative or fractional count","review",0
+"main","CMATC_7 negative or fractional count","review",0
+"main","CMATC_8 negative or fractional count","review",0
+"main","CMATC_9 negative or fractional count","review",0
+"main","CMATC_10 negative or fractional count","review",0
+"main","CMATC_11 negative or fractional count","review",0
+"main","CMATC_12 negative or fractional count","review",0
+"main","CMATC_13 negative or fractional count","review",0
+"main","CMATC_14 negative or fractional count","review",0
+"main","CMATC_15 negative or fractional count","review",0
+"main","CMATC_16 negative or fractional count","review",0
+"main","CMATC_17 negative or fractional count","review",0
+"main","CMATC_18 negative or fractional count","review",0
+"main","CMATC_19 negative or fractional count","review",0
+"main","CMATC_20 negative or fractional count","review",0
+"main","CMATC_21 negative or fractional count","review",0
+"main","CMATC_22 negative or fractional count","review",0
+"main","CMATC_23 negative or fractional count","review",0
+"main","CMATC_24 negative or fractional count","review",0
+"main","CMATC_25 negative or fractional count","review",0
+"main","CMATC_26 negative or fractional count","review",0
+"main","CMATC_27 negative or fractional count","review",0
+"main","CMATC_28 negative or fractional count","review",0
+"main","CMATC_29 negative or fractional count","review",0
+"main","CMATC_30 negative or fractional count","review",0
+"main","CMATC_31 negative or fractional count","review",0
+"main","CMATC_32 negative or fractional count","review",0
+"main","CMATC_33 negative or fractional count","review",0
+"main","CMATC_34 negative or fractional count","review",0
+"main","CMATC_35 negative or fractional count","review",0
+"main","CMATC_36 negative or fractional count","review",0
+"main","CMATC_37 negative or fractional count","review",0
+"main","CMATC_38 negative or fractional count","review",0
+"main","CMATC_39 negative or fractional count","review",0
+"main","CMATC_40 negative or fractional count","review",0
+"main","CMATC_41 negative or fractional count","review",0
+"main","CMATC_42 negative or fractional count","review",0
+"main","CMATC_43 negative or fractional count","review",0
+"main","CMATC_44 negative or fractional count","review",0
+"main","CMATC_45 negative or fractional count","review",0
+"main","CMATC_46 negative or fractional count","review",0
+"main","CMATC_47 negative or fractional count","review",0
+"main","CMATC_48 negative or fractional count","review",0
+"main","CMATC_49 negative or fractional count","review",0
+"main","CMATC_50 negative or fractional count","review",0
+"main","CMATC_51 negative or fractional count","review",0
+"main","CMATC_52 negative or fractional count","review",0
+"main","CMATC_53 negative or fractional count","review",0
+"main","CMATC_54 negative or fractional count","review",0
+"main","CMATC_55 negative or fractional count","review",0
+"main","CMATC_56 negative or fractional count","review",0
+"main","CMATC_57 negative or fractional count","review",0
+"main","CMATC_58 negative or fractional count","review",0
+"main","CMATC_59 negative or fractional count","review",0
+"main","CMATC_60 negative or fractional count","review",0
+"main","CMATC_61 negative or fractional count","review",0
+"main","CMATC_62 negative or fractional count","review",0
+"main","CMATC_63 negative or fractional count","review",0
+"main","CMATC_64 negative or fractional count","review",0
+"main","CMATC_66 negative or fractional count","review",0
+"main","CMATC_67 negative or fractional count","review",0
+"main","CMATC_68 negative or fractional count","review",0
+"main","CMATC_69 negative or fractional count","review",0
+"main","CMATC_70 negative or fractional count","review",0

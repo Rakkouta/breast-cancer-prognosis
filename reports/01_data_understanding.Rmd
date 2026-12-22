@@ -1,0 +1,101 @@
+---
+title: "Training data audit"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+Working report for the training data. Keep the rendered output local.
+
+## Outcome definition
+
+Use `PROGRESS` as the event indicator and `PROGRESSDAY - 99` as follow-up time. The data description specifies documented progression; it does not establish a progression-or-death composite. The downloaded test files are placeholders, so this report covers the training cohort only.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+source("R/load_data.R")
+source("R/audit_data.R")
+library(ggplot2)
+library(survival)
+knitr::opts_chunk$set(echo=TRUE, fig.width=8, fig.height=4.5)
+cohort <- read_cohort(project_config$data_dir, read_schema())
+audit <- audit_cohort(cohort, project_config$landmark_day)
+```
+
+## Tables and patient coverage
+
+```{r}
+knitr::kable(audit$tables, digits=3)
+ggplot(audit$tables, aes(reorder(table,coverage),coverage)) + geom_col() + coord_flip() +
+  labs(x=NULL,y="Proportion of patients with records") + theme_minimal()
+```
+
+Check both patient coverage and missing values within records. Patients with no record in a table are counted separately.
+
+## Variable profiles
+
+```{r}
+summary_profile <- aggregate(missing_pct~table,audit$variables,mean,na.action=na.omit)
+knitr::kable(summary_profile,digits=2)
+missing <- subset(audit$variables, variable!="USUBJID" & !is.na(missing_pct))
+missing <- head(missing[order(-missing$missing_pct),],30)
+ggplot(missing,aes(reorder(paste(table,variable,sep="/"),missing_pct),missing_pct)) +
+  geom_col() + coord_flip() + labs(x=NULL,y="Missing records (%)",title="30 fields with highest missingness") + theme_minimal()
+constant <- subset(audit$variables, distinct_observed <= 1)
+knitr::kable(constant[c("table","variable","missing_pct","distinct_observed","zeros")],digits=2)
+```
+
+Keep constant fields for now, particularly study-specific columns that may vary in the hidden test set. See `variables.csv` for the full profile.
+
+## Structural missingness
+
+```{r}
+knitr::kable(audit$structural)
+```
+
+Check coded counts against their totals before deciding whether blanks should be zero or NA.
+
+## Longitudinal record counts
+
+```{r}
+ggplot(audit$record_counts,aes(records,patients)) + geom_col() +
+  facet_wrap(~table,scales="free_y") + theme_minimal() + labs(x="Records per patient",y="Patients")
+```
+
+Zero-record patients are retained in these distributions.
+
+## Data quality findings
+
+```{r}
+flagged <- subset(audit$checks,flagged>0)
+knitr::kable(flagged)
+cat("Blocking findings:",sum(flagged$severity=="error"),"\n")
+```
+
+Review same-day repeats before deduplication. The current range checks cover documented codes and basic logical constraints; clinical cutoffs are still open.
+
+## Outcome and censoring
+
+```{r}
+if (!any(audit$checks$severity=="error" & audit$checks$flagged>0)) {
+  y <- make_outcomes(cohort$main, project_config$landmark_day)
+  print(knitr::kable(data.frame(n=nrow(y), events=sum(y$event), censored=sum(1-y$event),
+    median_observed_days=median(y$time), min_days=min(y$time), max_days=max(y$time))))
+  km <- survfit(Surv(time,event)~1,data=y)
+  km_data <- data.frame(time=c(0,km$time),survival=c(1,km$surv))
+  print(ggplot(km_data,aes(time,survival))+geom_step()+coord_cartesian(ylim=c(0,1))+
+    labs(x="Days after landmark",y="Progression-free probability")+theme_minimal())
+} else cat("Resolve blocking findings before fitting survival summaries.")
+```
+
+The table gives median observed time, not median follow-up estimated by reverse Kaplan–Meier. No cleaning or model fitting yet.
+
+## Next steps
+
+Review the flagged records and update `docs/cleaning_decision_log.md`. Set up patient-level splits before fitting preprocessing or models.
+
+```{r}
+sessionInfo()
+```

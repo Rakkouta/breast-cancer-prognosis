@@ -1,0 +1,25 @@
+"table","rule","changed"
+"ECG","exact duplicate rows removed",0
+"ECOG","exact duplicate rows removed",209
+"PriorMED","exact duplicate rows removed",1
+"PriorRAD","exact duplicate rows removed",0
+"PriorSUR","exact duplicate rows removed",13
+"QS1","exact duplicate rows removed",0
+"QS2","exact duplicate rows removed",0
+"VS","exact duplicate rows removed",0
+"main","SAE structural blanks set to zero",73864
+"main","CTC structural blanks set to zero",41202
+"main","MH structural blanks set to zero",33216
+"main","CM structural blanks set to zero",14904
+"PriorMED","inconsistent end dates set to NA",0
+"PriorRAD","inconsistent end dates set to NA",0
+"ECG","undated visits excluded from feature construction",0
+"ECG","same-day excess rows consolidated",103
+"ECOG","undated visits excluded from feature construction",0
+"ECOG","same-day excess rows consolidated",195
+"VS","undated visits excluded from feature construction",0
+"VS","same-day excess rows consolidated",311
+"QS1","undated visits excluded from feature construction",0
+"QS1","same-day excess rows consolidated",196
+"QS2","undated visits excluded from feature construction",0
+"QS2","same-day excess rows consolidated",189

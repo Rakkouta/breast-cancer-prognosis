@@ -1,0 +1,5 @@
+"partition","n","events"
+"Reference development",3200,2304
+"Reference holdout",800,576
+"Synthetic development",1279,927
+"Synthetic holdout",321,232

@@ -1,0 +1,111 @@
+---
+title: "Data preparation and exploratory analysis"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+The audit found no blocking issues. This report records the deterministic cleaning and patient-level feature construction. Detailed exploration is restricted to the development split. The holdout is reserved for final evaluation; the downloadable competition test files are placeholders.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+library(ggplot2)
+library(survival)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.5)
+path <- file.path(project_config$result_dir,"preparation")
+f <- readRDS(file.path(path,"features.rds"))
+splits <- read.csv(file.path(path,"split.csv"),colClasses="character")
+stopifnot(!anyDuplicated(splits$patient_id),setequal(f$patient_id,splits$patient_id))
+dev <- f[match(splits$patient_id[splits$partition=="development"],f$patient_id),]
+```
+
+## Cleaning log
+
+```{r}
+knitr::kable(read.csv(file.path(path,"cleaning_log.csv")))
+```
+
+Counts refer to affected rows or cells, as indicated by the rule. No patient is removed. Original files are unchanged. Same-day measurements are collapsed before constructing features.
+
+## Analysis dataset
+
+```{r}
+knitr::kable(data.frame(patients=nrow(f),columns=ncol(f)))
+knitr::kable(as.data.frame(table(splits$partition)))
+```
+
+The feature bank is deliberately wider than the eventual model input. Constant fields, redundant features, categorical encoding and imputation will be handled in development only.
+
+## Baseline characteristics
+
+```{r, results="asis"}
+vars <- c("AGEGROUP","MENOSTAT","STAGEBSL","HISTGRAD","metastatic_sites")
+for(v in vars) {
+  z <- as.data.frame(table(dev[[v]],useNA="always")); names(z) <- c("Value","Patients")
+  print(knitr::kable(z,caption=v)); cat("\n\n")
+}
+```
+
+Age is grouped in the source data; no exact age is reconstructed. The metastatic site count is missing if any component is missing.
+
+## Missingness and coverage
+
+```{r}
+x <- dev[setdiff(names(dev),c("patient_id","STUDYTYPE","time","event"))]
+m <- data.frame(variable=names(x),missing_pct=100*vapply(x,function(v) mean(is.na(v)),numeric(1)),
+                distinct=vapply(x,function(v) length(unique(v[!is.na(v)])),integer(1)))
+knitr::kable(data.frame(predictors=nrow(m),all_missing=sum(m$missing_pct==100),
+  constant_observed=sum(m$distinct==1),over_half_missing=sum(m$missing_pct>50)))
+worst <- head(m[order(-m$missing_pct),],25)
+ggplot(worst,aes(reorder(variable,missing_pct),missing_pct))+geom_col()+coord_flip()+
+  labs(x=NULL,y="Missing (%)")+theme_minimal()
+```
+
+Missingness is not a deletion rule. Fields with very little observed information need review during preprocessing.
+
+```{r}
+counts <- grep("_(visit|record)_count$",names(dev),value=TRUE)
+coverage <- data.frame(table=counts,coverage=vapply(dev[counts],function(z) mean(z>0),numeric(1)))
+ggplot(coverage,aes(reorder(table,coverage),coverage))+geom_col()+coord_flip()+
+  labs(x=NULL,y="Proportion with records")+theme_minimal()
+```
+
+A zero record count means no retained record, not necessarily absence of a clinical event or treatment.
+
+## Selected continuous and ordinal features
+
+```{r}
+selected <- intersect(c("metastatic_sites","days_since_initial_staging","ECOG_ECOG_latest",
+ "VS_BMI_latest","VS_WEIGHT_change","QS1_SCORE1_latest","QS2_SCORE4_latest"),names(dev))
+long <- do.call(rbind,lapply(selected,function(v) data.frame(variable=v,value=dev[[v]])))
+ggplot(long,aes(value))+geom_histogram(bins=25,na.rm=TRUE)+facet_wrap(~variable,scales="free",ncol=2)+
+  theme_minimal()+labs(x=NULL,y="Patients")
+```
+
+Baseline is the last observed value on or before treatment start. Change requires both a baseline and a later measurement; otherwise it is missing. Measurements are summarized only up to the landmark.
+
+## Follow-up and progression
+
+```{r}
+knitr::kable(data.frame(n=nrow(dev),events=sum(dev$event),censored=sum(dev$event==0),
+ median_observed_days=median(dev$time)))
+km <- survfit(Surv(time,event)~1,data=dev)
+reverse_km <- survfit(Surv(time,1-event)~1,data=dev)
+print(summary(reverse_km)$table[c("median","0.95LCL","0.95UCL")])
+plot_data <- data.frame(time=c(0,km$time),survival=c(1,km$surv))
+ggplot(plot_data,aes(time,survival))+geom_step()+coord_cartesian(ylim=c(0,1))+
+ theme_minimal()+labs(x="Days after landmark",y="Probability of no documented progression")
+knitr::kable(as.data.frame(summary(km,times=c(183,365,730),data.frame=TRUE)),digits=3)
+```
+
+Reverse Kaplan–Meier estimates follow-up. The event is documented progression, not an independently verified progression-or-death composite.
+
+## Next steps
+
+Agree a compact initial predictor set and categorical encoding. Fit imputation, filtering and scaling separately within each development resample. Leave the holdout untouched until the models and evaluation plan are fixed.
+
+```{r}
+sessionInfo()
+```

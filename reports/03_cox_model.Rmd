@@ -1,0 +1,171 @@
+---
+title: "Cox model: first development run"
+output:
+  html_document:
+    toc: true
+    toc_float: true
+    code_folding: show
+---
+
+The first model uses a compact predictor set rather than the entire feature bank. The endpoint is documented progression after day 99. All results in this report are from the development partition; the holdout is reserved for the joint model comparison.
+
+```{r setup, message=FALSE}
+library(survival)
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.5)
+source("config/project.R")
+source("R/preprocessing.R")
+source("R/validation.R")
+source("R/model_cox.R")
+out <- file.path(project_config$result_dir,"modelling")
+dev <- read_development(file.path(project_config$result_dir,"preparation"))
+spec <- read_predictors()
+model <- readRDS(file.path(project_config$model_dir,"cox.rds"))
+metrics <- read.csv(file.path(out,"cox_cv_metrics.csv"))
+roc <- read.csv(file.path(out,"cox_cv_roc.csv"))
+oof <- read.csv(file.path(out,"cox_oof.csv"),colClasses=c(patient_id="character"))
+folds <- read.csv(file.path(out,"folds.csv"),colClasses=c(patient_id="character"))
+stopifnot(setequal(dev$patient_id,folds$patient_id),identical(spec,model$prep$spec),
+  setequal(dev$patient_id,oof$patient_id),!anyDuplicated(oof[c("patient_id","horizon")]),
+  nrow(oof)==nrow(dev)*length(project_config$horizons_days))
+```
+
+## Predictor set
+
+```{r}
+knitr::kable(transform(spec,missing_pct=round(100*vapply(dev[spec$variable],function(z) mean(is.na(z)),numeric(1)),1)))
+knitr::kable(model$prep$log)
+cat("Retained encoded columns:",length(model$prep$columns),"\n")
+cat("Dependent columns removed:",paste(model$prep$dropped_encoded,collapse=", "),"\n")
+```
+
+The selection is a first working specification, not an outcome-driven screen. Missing numerical values are replaced by the analysis-set median, then centered and scaled using the imputed analysis set. Categorical codes are dummy encoded. Missing categories are retained if sufficiently frequent; rare or unseen categories use the most common analysis-set level. These decisions are fitted independently in each fold. No patient ID, study type or outcome enters the predictor matrix.
+
+## Resampling
+
+```{r}
+knitr::kable(as.data.frame.matrix(table(fold=folds$fold,event=dev$event[match(folds$patient_id,dev$patient_id)])))
+```
+
+All models will use these saved folds. Fold-specific scores are evaluated within the corresponding assessment fold; raw risk scores are not pooled across fits for concordance.
+
+## Cross-validation results
+
+```{r}
+knitr::kable(metrics,digits=4)
+summary_metrics <- do.call(rbind,lapply(split(metrics,paste(metrics$metric,ifelse(is.na(metrics$horizon),"overall",metrics$horizon))),function(x) {
+  z <- x$value[is.finite(x$value)]
+  data.frame(metric=x$metric[1],horizon=x$horizon[1],folds=length(z),
+    mean=if(length(z)) mean(z) else NA_real_,sd=if(length(z)>1) sd(z) else NA_real_)
+}))
+knitr::kable(summary_metrics,digits=4,row.names=FALSE)
+```
+
+The fold SD is descriptive, not a confidence interval. C-index measures ranking. IPCW Brier scores use the censoring distribution estimated from the corresponding analysis fold; independent censoring is assumed. Horizons without sufficient follow-up or censoring support are not scored. Lower Brier scores are better.
+
+```{r}
+ggplot(subset(metrics,metric=="Harrell C"),aes(factor(fold),value))+
+  geom_point(size=3)+geom_hline(yintercept=.5,linetype=2)+
+  coord_cartesian(ylim=c(0,1))+theme_minimal()+labs(x="Fold",y="Harrell C-index")
+```
+
+Compare fold-to-fold variability before interpreting small differences between models.
+
+```{r}
+ggplot(subset(metrics,metric=="IPCW Brier"),aes(horizon,value,group=factor(fold),colour=factor(fold)))+
+  geom_line(na.rm=TRUE)+geom_point(na.rm=TRUE)+theme_minimal()+
+  labs(x="Days after landmark",y="IPCW Brier score",colour="Fold")
+```
+
+This is an initial check of absolute-risk prediction. Formal calibration and uncertainty intervals will be added to the common evaluation report.
+
+## Time-dependent discrimination
+
+Cumulative cases have documented progression by the horizon; dynamic controls remain event-free beyond it. Patients censored by the horizon without observed progression have unknown status and are not directly classified. Inverse probability of censoring weights (IPCW) use the analysis-fold censoring Kaplan–Meier curve. Higher predicted event risk indicates a positive prediction. Ties receive half credit in AUC. This uses the same marginal censoring assumption and support threshold (G >= 0.05) as the Brier score. No AUC is reported if there are no observed cases or controls, or insufficient follow-up or censoring support.
+
+```{r}
+auc <- subset(metrics,metric=="Time-dependent AUC")
+knitr::kable(subset(summary_metrics,metric=="Time-dependent AUC"),digits=4,row.names=FALSE)
+if(any(is.finite(auc$value))) {
+  ggplot(auc,aes(horizon,value,group=factor(fold),colour=factor(fold)))+
+    geom_line(na.rm=TRUE)+geom_point(na.rm=TRUE)+geom_hline(yintercept=.5,linetype=2)+
+    scale_x_continuous(breaks=project_config$horizons_days)+
+    coord_cartesian(ylim=c(0,1))+theme_minimal()+
+    labs(x="Days after landmark",y="Time-dependent AUC",colour="Fold")
+} else cat("No supported AUC estimates.\n")
+```
+
+The plotted points show AUC at the three prespecified horizons; connecting lines are visual guides, not estimates at intermediate times. Fold summaries are descriptive.
+
+```{r}
+if(nrow(roc)) {
+  roc$horizon <- factor(roc$horizon,levels=project_config$horizons_days,
+    labels=paste(project_config$horizons_days,"days"))
+  ggplot(roc,aes(fpr,tpr,colour=factor(fold),group=factor(fold)))+
+    geom_abline(slope=1,intercept=0,linetype=2,colour="grey60")+
+    geom_path()+facet_wrap(~horizon,drop=FALSE)+coord_equal(xlim=c(0,1),ylim=c(0,1))+
+    theme_minimal()+labs(x="False positive rate",y="True positive rate",colour="Fold")
+} else cat("No supported ROC curves.\n")
+```
+
+ROC curves are calculated within each assessment fold from the horizon-specific absolute risks. They are not computed by pooling predictions from separate fits. Formal paired comparisons and uncertainty intervals are reserved for the joint model evaluation.
+
+## Cox fit on the full development partition
+
+```{r}
+knitr::kable(cox_coefficients(model),digits=3)
+```
+
+Numerical hazard ratios are per one analysis-set standard deviation (after imputation), not per original unit. Categorical contrasts use the recorded reference levels. These are descriptive model coefficients, not causal effects; ordinary model-based confidence intervals do not account for imputation uncertainty.
+
+```{r}
+coef_plot <- cox_coefficients(model)
+coef_plot <- subset(coef_plot,is.finite(lower)&is.finite(upper)&lower>0)
+ggplot(coef_plot,aes(HR,reorder(term,HR)))+geom_vline(xintercept=1,linetype=2)+
+  geom_segment(aes(x=lower,xend=upper,yend=reorder(term,HR)))+geom_point()+
+  scale_x_log10()+theme_minimal()+labs(x="Hazard ratio (log scale)",y=NULL)
+```
+
+Wide intervals or extreme coefficients warrant review before the model is locked.
+
+## Proportional hazards and fit warnings
+
+```{r}
+warn <- read.csv(file.path(out,"cox_cv_warnings.csv"))
+knitr::kable(warn)
+print(model$warnings)
+zph <- tryCatch(cox.zph(model$model),error=function(e) e)
+if(inherits(zph,"error")) cat("Diagnostic unavailable:",conditionMessage(zph)) else
+  knitr::kable(as.data.frame(zph$table),digits=4)
+```
+
+Schoenfeld residual tests are exploratory. They are not used to remove predictors automatically. Review any warnings about nonconvergence or infinite coefficients before using the fitted model.
+
+## Prediction interface
+
+```{r}
+# Fictional profile; values are not copied from patient records.
+example <- as.data.frame(as.list(setNames(rep(NA_real_,nrow(spec)),spec$variable)))
+example$AGEGROUP <- 2; example$MENOSTAT <- 2; example$HISTGRAD <- 2
+example$metastatic_sites <- 2; example$ECOG_ECOG_latest <- 1
+example$ECOG_ECOG_change <- 0; example$VS_BMI_latest <- 25
+example$QS1_SCORE1_latest <- 65; example$PriorMED_record_count <- 1
+h <- project_config$horizons_days
+p <- predict_cox(model,example,h)
+knitr::kable(data.frame(day=h,survival=as.numeric(p$survival),risk=as.numeric(p$risk)),digits=3)
+curve_days <- sort(unique(c(0,model$baseline$time[model$baseline$time<=max(h)],h)))
+curve <- predict_cox(model,example,curve_days)
+ggplot(data.frame(day=curve_days,survival=as.numeric(curve$survival)),aes(day,survival))+
+  geom_step()+coord_cartesian(ylim=c(0,1))+theme_minimal()+
+  labs(x="Days after landmark",y="Probability of no documented progression")
+```
+
+The example uses the stored preprocessing rules and baseline hazard. This is a development fit, not a clinically validated prediction tool.
+
+## Next steps
+
+Review the fold results and fitting warnings. Fit the forest and neural Cox model on the same saved folds. Then lock the three model specifications and evaluate them on the untouched holdout.
+
+```{r}
+sessionInfo()
+```

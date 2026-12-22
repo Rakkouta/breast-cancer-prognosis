@@ -1,0 +1,57 @@
+---
+title: "Synthetic data generation"
+output:
+  html_document:
+    toc: true
+    code_folding: show
+---
+
+The synthesis engine accepts the nine linked training tables. The current default reference is independently simulated. Reference development patients are used for synthesis; the reference holdout is reserved for transfer assessment. A real-reference run requires authorization and writes to private directories only.
+
+```{r setup, message=FALSE}
+source("config/project.R")
+source("R/load_data.R")
+source("R/audit_data.R")
+library(ggplot2)
+knitr::opts_chunk$set(echo=TRUE,fig.width=8,fig.height=4.5)
+stopifnot(project_config$source %in% c("synthetic","synthetic_private"))
+g <- readRDS(file.path(project_config$result_dir,"synthetic/generation.rds"))
+cohort <- read_cohort(project_config$data_dir,read_schema())
+audit <- audit_cohort(cohort,project_config$landmark_day)
+```
+
+## Run settings
+
+```{r}
+m <- g$configuration
+knitr::kable(data.frame(source=m$source,synthetic_n=m$n,reference_development_n=m$reference_development_n,reference_holdout_n=m$reference_holdout_n,seed=m$synthesis_seed))
+cat(m$method,"\n")
+```
+
+Core patient fields and counts of related records are synthesized jointly with observed follow-up and event status using sequential CART in `synthpop`. Sparse counts use conditional tree draws; repeated records use patient-level anchors, record order, prior records and earlier same-row variables. Earlier tables' latest measurements also serve as anchors for subsequent tables. Missingness is modelled separately for the conditional tree draws. No reference patient identifiers or fitted synthesis trees are exported. The engine is not a formal differential privacy mechanism.
+
+## Schema, linkage and time checks
+
+```{r}
+knitr::kable(audit$tables,digits=3)
+knitr::kable(subset(audit$checks,flagged>0))
+stopifnot(!any(audit$checks$severity=="error" & audit$checks$flagged>0))
+knitr::kable(audit$structural)
+```
+
+Review same-day records and other flagged findings using the shared cleaning rules. Conditional synthesis approximates dependence rather than preserving every relation; the coded count margins are not assumed to be a complete clinical coding hierarchy.
+
+## Outcome
+
+```{r}
+y <- make_outcomes(cohort$main)
+knitr::kable(data.frame(n=nrow(y),events=sum(y$event),censored=sum(1-y$event),median_observed_time=median(y$time)))
+km <- survival::survfit(survival::Surv(time,event)~1,data=y)
+ggplot(data.frame(time=c(0,km$time),s=c(1,km$surv)),aes(time,s))+geom_step()+coord_cartesian(ylim=c(0,1))+theme_minimal()+labs(x="Days after landmark",y="Event-free probability")
+```
+
+The observed time/event pair is synthesized, not the latent failure and censoring times. The independent simulated reference is illustrative, and its fidelity assessment does not establish agreement with Novartis or clinical performance.
+
+```{r}
+sessionInfo()
+```
