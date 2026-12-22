@@ -1,0 +1,20 @@
+# Restricted material and derived artifacts
+/data/raw/
+/data/private/
+/results/private/
+/models/private/
+/reports/*_files/
+/reports/*_cache/
+/reports/*.html
+*.zip
+.Rhistory
+.RData
+.Ruserdata
+.Rproj.user/
+renv/library/
+
+/shiny/assets/
+/shiny/rsconnect/
+
+# Large generated model objects (regenerate with scripts/13_reproduce_synthetic.R)
+/models/public/
