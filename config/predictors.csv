@@ -1,0 +1,18 @@
+variable,type,description
+AGEGROUP,categorical,Age bracket
+MENOSTAT,categorical,Menopausal status
+HISTGRAD,categorical,Histological grade (unknown code retained)
+metastatic_sites,numeric,Number of recorded metastatic site indicators
+days_since_initial_staging,numeric,Days since initial staging
+ECOG_ECOG_latest,numeric,Latest ECOG score
+ECOG_ECOG_change,numeric,Change from baseline ECOG
+VS_BMI_latest,numeric,Latest BMI
+VS_WEIGHT_change,numeric,Weight change from baseline
+QS1_SCORE1_latest,numeric,Latest global health score
+QS1_SCORE2_latest,numeric,Latest functional score
+QS1_SCORE3_latest,numeric,Latest symptom burden
+PriorMED_record_count,numeric,Number of documented prior systemic treatment records
+PriorMED_PTMEDREAS_1,numeric,Records with progression-related discontinuation
+SAECOUNT,numeric,Serious adverse event count
+CTCCOUNT,numeric,Severe adverse event count
+MHCOUNT,numeric,Medical history count

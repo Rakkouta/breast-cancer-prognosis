@@ -1,0 +1,339 @@
+table,variable,role,type,description
+main,USUBJID,identifier,character,Patient identifier
+main,STUDYTYPE,domain,numeric,Study source: 1 trial; 2 registry
+main,ETHNIC,predictor,numeric,Ethnicity code: 1 Caucasian; 2 Black; 3 Asian; 97 unknown; 98 other
+main,MENOSTAT,predictor,numeric,Menopausal status: 1 pre/peri; 2 post
+main,AGEGROUP,predictor,numeric,Age bracket: 1 <50; 2 50–<60; 3 60–<70; 4 70–<80; 5 >=80
+main,STAGEINIT,predictor,numeric,AJCC stage at initial diagnosis; code 0–8
+main,STAGEINITDAY,time,numeric,Initial staging day relative to treatment start
+main,STAGEBSL,predictor,numeric,AJCC stage at baseline; code 0–8
+main,META,predictor,numeric,Baseline metastatic disease indicator
+main,LOC,predictor,numeric,Baseline locally advanced disease indicator
+main,METALOC1,predictor,numeric,Masked metastatic site indicator
+main,METALOC2,predictor,numeric,Masked metastatic site indicator
+main,METALOC3,predictor,numeric,Masked metastatic site indicator
+main,METALOC4,predictor,numeric,Masked metastatic site indicator
+main,METALOC5,predictor,numeric,Masked metastatic site indicator
+main,METALOC6,predictor,numeric,Masked metastatic site indicator
+main,RECSTATUS1,predictor,numeric,Masked receptor status
+main,RECSTATUS2,predictor,numeric,Masked receptor status
+main,RECSTATUS3,predictor,numeric,Masked receptor status
+main,HISTGRAD,predictor,numeric,Tumor grade: 1–4; 99 unknown
+main,AEACNRIB,predictor,numeric,"Masked ribociclib dose action; 1, 2 or blank"
+main,SAECOUNT,predictor,numeric,Serious adverse event total
+main,SAESOC_1,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_2,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_3,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_4,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_5,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_6,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_7,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_8,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_9,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_10,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_11,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_12,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_13,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_14,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_15,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_16,predictor,numeric,Masked serious adverse event SOC count
+main,SAESOC_17,predictor,numeric,Masked serious adverse event SOC count
+main,SAEHLG_1,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_2,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_3,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_4,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_5,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_6,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_7,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_8,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_9,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_10,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_11,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_12,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_14,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_15,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_16,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_17,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_18,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_19,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_20,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_21,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_23,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_24,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_25,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_26,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_27,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_28,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_29,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_30,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_31,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_32,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_33,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_34,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_35,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_36,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_37,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_38,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_39,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_40,predictor,numeric,Masked serious adverse event HLG count
+main,SAEHLG_41,predictor,numeric,Masked serious adverse event HLG count
+main,CTCCOUNT,predictor,numeric,Grade >=3 adverse event total
+main,CTCSOC_1,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_2,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_3,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_4,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_5,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_6,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_7,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_8,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_9,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_10,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_11,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_12,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_13,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_14,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_15,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_16,predictor,numeric,Masked severe adverse event SOC count
+main,CTCSOC_17,predictor,numeric,Masked severe adverse event SOC count
+main,CTCHLG_1,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_2,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_3,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_4,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_5,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_6,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_7,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_8,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_9,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_10,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_11,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_12,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_13,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_14,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_15,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_16,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_17,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_18,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_19,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_20,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_21,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_22,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_23,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_24,predictor,numeric,Masked severe adverse event HLG count
+main,CTCHLG_25,predictor,numeric,Masked severe adverse event HLG count
+main,MHCOUNT,predictor,numeric,Baseline medical history total
+main,MHSOC_1,predictor,numeric,Masked medical history SOC count
+main,MHSOC_2,predictor,numeric,Masked medical history SOC count
+main,MHSOC_3,predictor,numeric,Masked medical history SOC count
+main,MHSOC_4,predictor,numeric,Masked medical history SOC count
+main,MHSOC_5,predictor,numeric,Masked medical history SOC count
+main,MHSOC_6,predictor,numeric,Masked medical history SOC count
+main,MHSOC_7,predictor,numeric,Masked medical history SOC count
+main,MHSOC_8,predictor,numeric,Masked medical history SOC count
+main,MHSOC_9,predictor,numeric,Masked medical history SOC count
+main,MHSOC_10,predictor,numeric,Masked medical history SOC count
+main,MHSOC_11,predictor,numeric,Masked medical history SOC count
+main,MHSOC_12,predictor,numeric,Masked medical history SOC count
+main,MHSOC_13,predictor,numeric,Masked medical history SOC count
+main,MHSOC_14,predictor,numeric,Masked medical history SOC count
+main,MHSOC_15,predictor,numeric,Masked medical history SOC count
+main,MHSOC_16,predictor,numeric,Masked medical history SOC count
+main,MHSOC_17,predictor,numeric,Masked medical history SOC count
+main,MHSOC_18,predictor,numeric,Masked medical history SOC count
+main,MHSOC_19,predictor,numeric,Masked medical history SOC count
+main,MHSOC_20,predictor,numeric,Masked medical history SOC count
+main,MHSOC_21,predictor,numeric,Masked medical history SOC count
+main,MHSOC_22,predictor,numeric,Masked medical history SOC count
+main,MHSOC_23,predictor,numeric,Masked medical history SOC count
+main,MHSOC_24,predictor,numeric,Masked medical history SOC count
+main,MHHLG_1,predictor,numeric,Masked medical history HLG count
+main,MHHLG_2,predictor,numeric,Masked medical history HLG count
+main,MHHLG_3,predictor,numeric,Masked medical history HLG count
+main,MHHLG_4,predictor,numeric,Masked medical history HLG count
+main,MHHLG_5,predictor,numeric,Masked medical history HLG count
+main,MHHLG_6,predictor,numeric,Masked medical history HLG count
+main,MHHLG_7,predictor,numeric,Masked medical history HLG count
+main,MHHLG_8,predictor,numeric,Masked medical history HLG count
+main,MHHLG_9,predictor,numeric,Masked medical history HLG count
+main,MHHLG_10,predictor,numeric,Masked medical history HLG count
+main,MHHLG_11,predictor,numeric,Masked medical history HLG count
+main,MHHLG_12,predictor,numeric,Masked medical history HLG count
+main,MHHLG_13,predictor,numeric,Masked medical history HLG count
+main,MHHLG_14,predictor,numeric,Masked medical history HLG count
+main,MHHLG_15,predictor,numeric,Masked medical history HLG count
+main,MHHLG_16,predictor,numeric,Masked medical history HLG count
+main,MHHLG_17,predictor,numeric,Masked medical history HLG count
+main,MHHLG_18,predictor,numeric,Masked medical history HLG count
+main,MHHLG_19,predictor,numeric,Masked medical history HLG count
+main,MHHLG_20,predictor,numeric,Masked medical history HLG count
+main,MHHLG_21,predictor,numeric,Masked medical history HLG count
+main,MHHLG_22,predictor,numeric,Masked medical history HLG count
+main,MHHLG_23,predictor,numeric,Masked medical history HLG count
+main,MHHLG_24,predictor,numeric,Masked medical history HLG count
+main,MHHLG_25,predictor,numeric,Masked medical history HLG count
+main,MHHLG_26,predictor,numeric,Masked medical history HLG count
+main,MHHLG_27,predictor,numeric,Masked medical history HLG count
+main,MHHLG_28,predictor,numeric,Masked medical history HLG count
+main,MHHLG_29,predictor,numeric,Masked medical history HLG count
+main,MHHLG_30,predictor,numeric,Masked medical history HLG count
+main,MHHLG_31,predictor,numeric,Masked medical history HLG count
+main,MHHLG_32,predictor,numeric,Masked medical history HLG count
+main,MHHLG_33,predictor,numeric,Masked medical history HLG count
+main,MHHLG_34,predictor,numeric,Masked medical history HLG count
+main,MHHLG_35,predictor,numeric,Masked medical history HLG count
+main,MHHLG_36,predictor,numeric,Masked medical history HLG count
+main,MHHLG_37,predictor,numeric,Masked medical history HLG count
+main,MHHLG_38,predictor,numeric,Masked medical history HLG count
+main,MHHLG_39,predictor,numeric,Masked medical history HLG count
+main,MHHLG_40,predictor,numeric,Masked medical history HLG count
+main,MHHLG_41,predictor,numeric,Masked medical history HLG count
+main,MHHLG_42,predictor,numeric,Masked medical history HLG count
+main,MHHLG_43,predictor,numeric,Masked medical history HLG count
+main,MHHLG_44,predictor,numeric,Masked medical history HLG count
+main,MHHLG_45,predictor,numeric,Masked medical history HLG count
+main,MHHLG_46,predictor,numeric,Masked medical history HLG count
+main,MHHLG_47,predictor,numeric,Masked medical history HLG count
+main,MHHLG_48,predictor,numeric,Masked medical history HLG count
+main,MHHLG_49,predictor,numeric,Masked medical history HLG count
+main,MHHLG_50,predictor,numeric,Masked medical history HLG count
+main,MHHLG_51,predictor,numeric,Masked medical history HLG count
+main,MHHLG_52,predictor,numeric,Masked medical history HLG count
+main,MHHLG_53,predictor,numeric,Masked medical history HLG count
+main,MHHLG_54,predictor,numeric,Masked medical history HLG count
+main,MHHLG_55,predictor,numeric,Masked medical history HLG count
+main,MHHLG_56,predictor,numeric,Masked medical history HLG count
+main,MHHLG_57,predictor,numeric,Masked medical history HLG count
+main,MHHLG_58,predictor,numeric,Masked medical history HLG count
+main,MHHLG_59,predictor,numeric,Masked medical history HLG count
+main,MHHLG_60,predictor,numeric,Masked medical history HLG count
+main,MHHLG_61,predictor,numeric,Masked medical history HLG count
+main,MHHLG_62,predictor,numeric,Masked medical history HLG count
+main,MHHLG_63,predictor,numeric,Masked medical history HLG count
+main,MHHLG_64,predictor,numeric,Masked medical history HLG count
+main,MHHLG_65,predictor,numeric,Masked medical history HLG count
+main,MHHLG_66,predictor,numeric,Masked medical history HLG count
+main,MHHLG_67,predictor,numeric,Masked medical history HLG count
+main,MHHLG_68,predictor,numeric,Masked medical history HLG count
+main,MHHLG_69,predictor,numeric,Masked medical history HLG count
+main,MHHLG_70,predictor,numeric,Masked medical history HLG count
+main,MHHLG_71,predictor,numeric,Masked medical history HLG count
+main,MHHLG_72,predictor,numeric,Masked medical history HLG count
+main,CMCOUNT,predictor,numeric,Concomitant medication total
+main,CMATC_1,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_2,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_3,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_4,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_5,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_6,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_7,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_8,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_9,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_10,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_11,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_12,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_13,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_14,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_15,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_16,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_17,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_18,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_19,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_20,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_21,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_22,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_23,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_24,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_25,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_26,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_27,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_28,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_29,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_30,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_31,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_32,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_33,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_34,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_35,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_36,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_37,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_38,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_39,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_40,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_41,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_42,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_43,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_44,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_45,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_46,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_47,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_48,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_49,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_50,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_51,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_52,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_53,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_54,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_55,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_56,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_57,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_58,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_59,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_60,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_61,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_62,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_63,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_64,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_66,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_67,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_68,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_69,predictor,numeric,Masked concomitant medication ATC count
+main,CMATC_70,predictor,numeric,Masked concomitant medication ATC count
+main,THERAPY1,predictor,numeric,Baseline combination: SERD (fulvestrant)
+main,THERAPY2,predictor,numeric,Baseline combination: Non-steroidal aromatase inhibitor
+main,THERAPY3,predictor,numeric,Baseline combination: Steroidal aromatase inhibitor
+main,THERAPY4,predictor,numeric,Baseline combination: Chemotherapy
+main,THERAPY5,predictor,numeric,Baseline combination: GnRH analogue
+main,PROGRESS,outcome,numeric,Documented progression: 1 event; 0 right-censored
+main,PROGRESSDAY,outcome,numeric,Days from treatment start to progression or censoring
+ECG,USUBJID,identifier,character,Patient identifier
+ECG,ECGDAY,time,numeric,ECG recording day
+ECG,QTCFTIME,predictor,numeric,Fridericia-corrected QT (ms)
+ECG,QTINTERV,predictor,numeric,Uncorrected QT (ms)
+ECG,QTINTERCAT,predictor,numeric,QT category: 1 <480; 2 480–500; 3 >500 ms
+ECG,QRSINTERV,predictor,numeric,QRS duration (ms); absent in trial domain
+ECG,PRINTERV,predictor,numeric,PR/PQ interval (ms); absent in trial domain
+ECG,RRINTERV,predictor,numeric,RR interval (ms)
+ECG,EGHEARTRAT,predictor,numeric,ECG ventricular heart rate (bpm)
+ECOG,USUBJID,identifier,character,Patient identifier
+ECOG,ECOGDAY,time,numeric,ECOG assessment day
+ECOG,ECOG,predictor,numeric,"Performance status, 0–4"
+PriorMED,USUBJID,identifier,character,Patient identifier
+PriorMED,PTMEDNAM,predictor,numeric,Masked systemic drug class 1–6
+PriorMED,PTMEDSTARTDAY,time,numeric,Prior regimen start day
+PriorMED,PTMEDENDDAY,time,numeric,Prior regimen end day; masked if after day 99
+PriorMED,PTMEDSET,predictor,numeric,Setting: 1 adjuvant; 2 neoadjuvant; 3 other
+PriorMED,PTMEDBRESP,predictor,numeric,Best response: 1 complete; 2 partial; 3 stable; 4 progressive
+PriorMED,PTMEDREAS,predictor,numeric,Discontinuation: 1 progression; 2 other
+PriorRAD,USUBJID,identifier,character,Patient identifier
+PriorRAD,RADIOSTARTDAY,time,numeric,Radiotherapy start day
+PriorRAD,RADIOENDDAY,time,numeric,Radiotherapy end day
+PriorRAD,RADIOSET,predictor,numeric,Setting: 1 adjuvant; 2 neoadjuvant; 3 other
+PriorRAD,RADIOLOC,predictor,numeric,Site: 1 nodes; 2 breast; 3 brain; 4 thorax; 5 abdomen; 6 other
+PriorSUR,USUBJID,identifier,character,Patient identifier
+PriorSUR,SURGERYDAY,time,numeric,Surgery day
+PriorSUR,SURGERYRESIDIS,predictor,numeric,Residual disease: 0 no; 1 yes; 98 not applicable; 99 unknown
+QS1,USUBJID,identifier,character,Patient identifier
+QS1,QSDAY,time,numeric,Questionnaire completion day
+QS1,SCORE1,predictor,numeric,Global health/QoL; higher better
+QS1,SCORE2,predictor,numeric,Functional summary; higher better
+QS1,SCORE3,predictor,numeric,Symptom burden; higher worse
+QS2,USUBJID,identifier,character,Patient identifier
+QS2,QSDAY,time,numeric,Questionnaire completion day
+QS2,SCORE4,predictor,numeric,Breast-cancer symptoms; higher worse
+QS2,SCORE5,predictor,numeric,Disease-specific function; higher better
+VS,USUBJID,identifier,character,Patient identifier
+VS,VSTESTDAY,time,numeric,Vital signs assessment day
+VS,HRTRATE,predictor,numeric,Sitting heart rate (bpm)
+VS,DIABP,predictor,numeric,Diastolic blood pressure (mmHg)
+VS,SYSBP,predictor,numeric,Systolic blood pressure (mmHg)
+VS,WEIGHT,predictor,numeric,Weight (kg)
+VS,HEIGHT,predictor,numeric,Height (cm)
